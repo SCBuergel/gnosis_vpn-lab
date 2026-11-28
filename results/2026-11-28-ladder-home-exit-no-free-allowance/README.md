@@ -19,6 +19,12 @@ not used because it does not connect to this exit with this setting (see
 
 ## Result
 
+![Download speed of every client over time, by concurrent clients](charts/overview.png)
+
+_One column per rung (1 to 5 clients at once, rung 6 not measured), one stripe per client, time from
+bottom to top; the colour is that client's Mbit/s in each second, and Σ is the rung's total. Rendered
+by gnosis_vpn-bench at `224d06f` from the recording._
+
 | Clients at once | Total Mbit/s | Per client Mbit/s | Ping mean per client (ms) | Status |
 | --- | --- | --- | --- | --- |
 | 1 | 9.39 | 9.39 | 729 (10% lost) | measured |
@@ -75,6 +81,7 @@ are those the bench recorded, from the connect command to `connected`.
 | File | Content |
 | --- | --- |
 | `ladder.tsv` | Per rung and client: Mbit/s, bytes, ping mean and loss, CPU mean |
+| `charts/overview.png` | The chart above, as rendered by the bench for its report |
 | `clients.tsv` | Per client: time to connect, idle tunnel ping, direct download without the VPN |
 
 The full recording (`result.json`, per-second charts) is in the private results repository under
