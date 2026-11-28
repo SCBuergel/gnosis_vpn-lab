@@ -1,7 +1,7 @@
-"""Top up the Safes of a bench run's clients from the funding Safe: topup.py RUN WXHOPR INFO_FILE.
+"""Top up the Safes of a bench run's clients from the funding Safe: topup.py RUN WXHOPR INFO_FILE [N].
 
 INFO_FILE holds, per client, a line '== clientN' followed by the JSON of `balance`'s info
-(with safe_address). Every transfer goes through the bench's transaction journal.
+(with safe_address). N numbers the top-up in the journal's purpose; default 1. Every transfer goes through the bench's transaction journal.
 """
 import json, re, sys
 from gvpn_bench.finance.wallet import WXHOPR_TOKEN, Journal, connect_chain, load_funding_source, safe_call, token_contract

@@ -50,7 +50,7 @@
 
 <h1>Why clients on one exit are served unevenly</h1>
 <p class="meta">Production network, 28 Nov 2026, 08:13 to 09:45 UTC. Five throwaway clients, exits GVPN-POR-1 and
-GVPN-GER-1, 120 downloads of 90 s each with one ping per second. Client stable 1.2.0 (hoprnet <code>fa69827</code>)
+GVPN-GER-1, 120 downloads of 90 s each (four ended earlier with an error) with one ping per second. Client stable 1.2.0 (hoprnet <code>fa69827</code>)
 and snapshot 1.2.1 (hoprnet <code>470809c</code>, contains PR #8760).</p>
 
 <p class="lead">What a client gets is decided by the relays in its <b>reply path set</b>: the three paths
@@ -66,34 +66,38 @@ how many clients share it.</p>
   <td class="n">14</td><td class="n">81.9 / 103.2 / 106.8</td><td class="n">124 to 376 ms</td>
 </tr>
 <tr>
-  <td><span class="tag good">Fixed on three working relays</span><br>GVPN-GER-1, after a reconnect<div class="bar good" style="width:100%"></div></td>
+  <td><span class="tag good">Fixed on three working relays</span><br>GVPN-GER-1, after a reconnect, snapshot 1.2.1<div class="bar good" style="width:100%"></div></td>
   <td class="n">7</td><td class="n">102.0 / 105.4 / 107.3</td><td class="n">93 to 170 ms</td>
 </tr>
 <tr>
-  <td><span class="tag bad">Fixed, at least one relay faulty</span><br>GVPN-GER-1, before the reconnect<div class="bar bad" style="width:29%"></div></td>
+  <td><span class="tag bad">Fixed on three other relays</span><br>GVPN-GER-1, before the reconnect, stable 1.2.0<div class="bar bad" style="width:29%"></div></td>
   <td class="n">10</td><td class="n">0.0 / 30.6 / 71.7</td><td class="n">2.5 to 3.1 s in 8 of 10</td>
 </tr>
 <tr>
-  <td><span class="tag mid">Rotating over 6 to 8 relays</span><br>GVPN-POR-1<div class="bar mid" style="width:22%"></div></td>
+  <td><span class="tag mid">Rotating over more than three relays</span> (4 to 9; 8 in 67 downloads)<br>GVPN-POR-1<div class="bar mid" style="width:22%"></div></td>
   <td class="n">87</td><td class="n">0.0 / 23.6 / 106.7</td><td class="n">0.1 to 1.4 s</td>
 </tr>
 </table>
 </div>
-<p class="ev">Bars show the median. About 105 MB in 90 s is the 9.6 Mbit/s cap. Direct downloads without the VPN
+<p class="ev">Bars show the median. About 105 MB in 90 s is 9.3 Mbit/s on average, the level of the cap. Direct downloads without the VPN
 ran at 407 to 502 Mbit/s.</p>
 
 <ul>
   <li><b>Same exit, same 90 seconds, different sets.</b> Four clients downloading at once from GVPN-POR-1: the two
-      with fixed sets got a median of 102 and 104 MB, the two with rotating sets 16 and 10 MB (8 passes).</li>
+      with fixed sets got a median of 102 and 104 MB, the two with rotating sets 16 and 10 MB (8 passes; one of the fixed sets began to rotate in passes 7 and 8).</li>
   <li><b>A client changes class when its set changes.</b> One client ran at 100 to 106 MB for six passes. Then a
       payment channel closed, its third relay left the set, that slot began to rotate, and it fell to 71 MB and
       later as low as 7 MB.</li>
   <li><b>Concurrency is not needed.</b> Clients downloading alone got 0.4 to 68 MB, all with rotating sets.</li>
-  <li><b>Not specific to one exit.</b> The GVPN-GER-1 client was poor for 10 downloads and at the cap after a
-      reconnect gave it other relays.</li>
+  <li><b>Not specific to one exit.</b> The GVPN-GER-1 client was poor for 10 downloads on one fixed set and at
+      the cap for 7 on another. The reconnect between them also changed that client from stable to the snapshot,
+      so the new relays and the new version cannot be told apart.</li>
+  <li><b>The relays are not simply good or bad.</b> One download fixed on three relays of which two are named
+      in action 5 got 81.9 MB. The highest download of the rotating row (106.7 MB) had two relays in every
+      rebuild and a third slot that changed once.</li>
   <li><b>Stalls are lost replies.</b> In stalled 30 s windows the session discarded 30 to 90% of its frames, and
       the client logged <code>reason="surbs_not_returning"</code>.</li>
-  <li><b>PR #8760 does not settle it.</b> Stable against snapshot on rotating sets: median 20.8 against 19.4 MB
+  <li><b>PR #8760 does not settle it.</b> Stable against snapshot on GVPN-POR-1, rotating sets: median 20.8 against 19.4 MB
       without reconnects, 46.1 against 72.8 MB with a reconnect before each pass. Not established either way.
       The fix is active (its probes are logged), but these relays are intermittent, not dead: they return some
       replies, are revived and are drawn again.</li>
@@ -101,11 +105,15 @@ ran at 407 to 502 Mbit/s.</p>
 
 <h2>Proposed actions</h2>
 <ol class="actions">
-  <li><b>Check the weight of a relay that returns from a dead verdict <span class="prio bad">likely defect</span></b>
-      Such a relay is at times logged with a weight of 1.2 to 9.1, against 0.10 to 0.20 for working relays, on
-      both versions. That makes the relay that just failed the most likely pick.
+  <li><b>Explain the very high weights of some reply paths <span class="prio bad">possible defect</span></b>
+      486 reply-set candidates carry a weight of 1.06 to 9.63, against mostly 0.10 to 0.20, on both versions.
+      Most are for relays the clients keep judging dead, which makes those the most likely pick. A dead
+      verdict is not needed for it: 126 are for a relay that client had not judged dead before. The cause was
+      not looked for.
       <span class="ev">Where: <code>transport/hopr/src/path/planner.rs</code>, return path weighting. Seen for
-      <code>0x9c2a…</code>, <code>0x0db3…</code>, <code>0xa641…</code>, <code>0x2999…</code>.</span></li>
+      <code>0x9c2a…</code> (256), <code>0x0db3…</code> (110), <code>0x3ef3…</code> (104),
+      <code>0x2999…</code> (12), <code>0xa641…</code> (4). 105 came within 5 minutes after a dead verdict for
+      that relay.</span></li>
 
   <li><b>Stop the reply set from rotating over unproven relays <span class="prio mid">design</span></b>
       In a rotating set most candidates carry the same default weight (0.167) and the client draws a different
@@ -115,13 +123,13 @@ ran at 407 to 502 Mbit/s.</p>
       first 90 s after a reconnect.</span></li>
 
   <li><b>Damp the dead/revived flapping <span class="prio mid">design</span></b>
-      One client logged 21 dead verdicts in 40 minutes, 11 of them for the same relay. A single returned reply
+      One client logged 68 dead verdicts in 85 minutes, 32 of them for the same relay. A single returned reply
       revives a relay. Proposal: lengthen the verdict with each repeat, or score relays by the share of replies
       returned in place of a dead/alive flag.</li>
 
   <li><b>Judge relays on delay too, not only on loss <span class="prio mid">design</span></b>
       The poor fixed set on GVPN-GER-1 stayed poor for 10 downloads, with about 3 s ping in 8 of them, and the client judged none of its
-      three relays dead. Only a reconnect ended it. Proposal: a per-relay reply delay measure that feeds the
+      three relays dead. It ended at a reconnect that also changed the client version (see above). Proposal: a per-relay reply delay measure that feeds the
       weight, and a set rebuild when the session's round trip stays far above normal.</li>
 
   <li><b>Look at the relays that keep failing <span class="prio">operations</span></b>

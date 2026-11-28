@@ -5,6 +5,7 @@ Run with the bench's interpreter from the bench checkout:
   .venv/bin/python ~/vpn-lab3/repro/por-classes/drive.py RUN COMMAND ...
 
   setup TARGET                  set log levels, restart, connect all, start recorders
+  rec                           (re)start the recorders on all clients
   passes LABEL N CLIENTS [--deadline S] [--reconnect CLIENTS] [--gap S] [--solo]
   connect TARGET CLIENTS        (re)connect the listed clients to another exit
   collect                       copy recorder output and worker logs into RUN/data/classes/
