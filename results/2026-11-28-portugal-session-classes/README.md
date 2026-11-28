@@ -91,7 +91,7 @@ about the versions either.
 - **Weights.** In a fixed set the three paths have distinct weights, mostly 0.10 to 0.20. In a rotating
   set most candidates have the same weight, 0.167. `candidate_count` is 3 in all but 11 of about 7,170
   rebuilds.
-- **Unexplained high weights:** 486 candidates of reply sets carry a weight of 1.06 to 9.63, 5 to 90
+- **Unexplained high weights:** 486 candidates of reply sets carry a weight of 1.06 to 9.63, 5 to 96
   times the usual, on both versions: `0x9c2a…` (256), `0x0db3…` (110), `0x3ef3…` (104), `0x2999…` (12),
   `0xa641…` (4). 105 of them come within 5 minutes after the client judged that relay dead and 255
   later than that; 126 are for a relay the client had not judged dead before, 110 of these for
