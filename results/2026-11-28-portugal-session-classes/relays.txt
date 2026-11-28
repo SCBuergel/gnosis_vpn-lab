@@ -1,0 +1,142 @@
+Portugal downloads with path data: 100
+reply set   downloads  MB min / median / max
+fixed (3 relays)  Portugal   14    81.9 /  103.2 /  106.8
+fixed (3 relays)  Germany    16     0.0 /   59.2 /  107.3
+rotating          Portugal   86     0.0 /   24.1 /  106.7
+rotating          Germany     2    87.4 /   97.2 /  107.1
+relay   in set: n, median MB | not in set: n, median MB
+0x0db3   78   21.9 |  22  100.8
+0x131a    5   16.0 |  95   38.5
+0x2999   91   36.8 |   9   55.6
+0x3ef3   84   26.2 |  16   68.2
+0x942f   98   37.6 |   2   42.9
+0x991a   33   39.9 |  67   31.1
+0x9c2a   40   14.1 |  60   67.5
+0xa641   75   20.2 |  25   98.9
+0xa791    5   11.4 |  95   42.5
+0xc671   10    9.9 |  90   49.5
+0xd880   16   44.4 |  84   33.3
+0xd8ac   30   15.6 |  70   49.5
+0xe65d    6    3.0 |  94   44.4
+0xf677   22   58.0 |  78   32.8
+
+A-solo    1 client2    9.1 MB ping   576 dead-verdicts 1 distinct 8 | 0x3ef3:52 0x942f:52 0x131a:39 0x9c2a:34 0xa641:34 0xd8ac:30 0x2999:30 0x0db3:26
+A-solo    1 client3   55.6 MB ping   173 dead-verdicts 4 distinct 8 | 0x131a:56 0xa641:53 0x0db3:46 0xd8ac:46 0x942f:40 0x3ef3:30 0x9c2a:16 0x2999:10
+A-solo    1 client5   68.3 MB ping   183 dead-verdicts 3 distinct 8 | 0x0db3:48 0x2999:48 0xa641:48 0xd8ac:44 0x3ef3:37 0x131a:33 0x942f:25 0x9c2a:14
+A-solo    2 client2   16.0 MB ping   498 dead-verdicts 0 distinct 8 | 0x131a:57 0x942f:50 0x3ef3:42 0xd8ac:34 0x0db3:34 0x9c2a:34 0xa641:23 0x2999:23
+A-solo    2 client3   12.8 MB ping   296 dead-verdicts 1 distinct 8 | 0xa641:51 0x3ef3:51 0x2999:40 0xd8ac:40 0x131a:37 0x0db3:29 0x9c2a:25 0x942f:22
+A-solo    2 client5    6.2 MB ping   404 dead-verdicts 1 distinct 9 | 0x3ef3:58 0x9c2a:41 0x0db3:37 0xa641:37 0xd8ac:37 0x2999:33 0x942f:33 0x131a:12 0xe65d:8
+A-solo    3 client2   30.0 MB ping   193 dead-verdicts 2 distinct 8 | 0x942f:50 0x3ef3:46 0x2999:46 0xd8ac:42 0x0db3:42 0xa641:35 0xe65d:25 0x9c2a:10
+A-solo    3 client3    6.4 MB ping   352 dead-verdicts 2 distinct 8 | 0xd8ac:62 0x3ef3:54 0xa641:54 0x942f:37 0x9c2a:33 0x0db3:25 0xe65d:25 0x2999:8
+A-solo    3 client5    0.4 MB ping   883 dead-verdicts 1 distinct 8 | 0xa641:62 0xe65d:48 0x2999:44 0x942f:44 0x3ef3:37 0xd8ac:29 0x0db3:22 0x9c2a:11
+A-norec   1 client5    1.5 MB ping   680 dead-verdicts 0 distinct 8 | 0x3ef3:50 0x0db3:46 0x9c2a:46 0xe65d:36 0x2999:36 0x942f:30 0xa641:30 0xd8ac:23
+A-norec   1 client2    2.2 MB ping  1084 dead-verdicts 0 distinct 8 | 0x3ef3:45 0x0db3:40 0x2999:40 0xd8ac:36 0xa641:36 0x942f:36 0x9c2a:36 0xe65d:27
+A-norec   1 client1    3.9 MB ping   732 dead-verdicts 0 distinct 8 | 0x3ef3:50 0xa641:45 0x2999:45 0x9c2a:40 0x0db3:40 0xd8ac:31 0xe65d:31 0x942f:13
+A-norec   1 client4   70.5 MB ping   525 dead-verdicts 4 distinct 4 | 0x3ef3:100 0x942f:100 0x0db3:84 0x2999:15
+G-solo    1 client5   46.8 MB ping  2455 dead-verdicts 0 distinct 3 | 0xb995:100 0x0442:100 0x3bf6:100
+G-solo    2 client5   71.7 MB ping   337 dead-verdicts 0 distinct 3 | 0xb995:100 0x0442:100 0x3bf6:100
+G-solo    3 client5    0.0 MB ping  3056 dead-verdicts 0 distinct 3 | 0xb995:100 0x0442:100 0x3bf6:100
+G-par     1 client5   36.7 MB ping  2902 dead-verdicts 0 distinct 3 | 0xb995:100 0x0442:100 0x3bf6:100
+B-4x      1 client1  103.2 MB ping   180 dead-verdicts 0 distinct 3 | 0x942f:100 0x2999:100 0xd8ac:100
+B-4x      1 client2   17.3 MB ping   200 dead-verdicts 2 distinct 8 | 0x942f:56 0x0db3:48 0xc671:48 0x3ef3:40 0xa641:40 0x2999:28 0x9c2a:24 0xd8ac:16
+B-4x      1 client3    4.6 MB ping   527 dead-verdicts 1 distinct 8 | 0xa641:60 0x0db3:44 0x2999:44 0x3ef3:40 0x942f:36 0xd8ac:36 0xc671:24 0x9c2a:16
+B-4x      1 client4  106.8 MB ping   125 dead-verdicts 0 distinct 3 | 0x3ef3:100 0x942f:100 0x2999:100
+G-par     2 client5   27.2 MB ping  2912 dead-verdicts 0 distinct 3 | 0xb995:100 0x0442:100 0x3bf6:100
+B-4x      2 client1  100.4 MB ping   182 dead-verdicts 0 distinct 3 | 0x942f:100 0x2999:100 0xd8ac:100
+B-4x      2 client2   12.9 MB ping   252 dead-verdicts 0 distinct 8 | 0x3ef3:52 0xc671:47 0xa641:43 0x0db3:39 0x942f:34 0xd8ac:30 0x2999:30 0x9c2a:21
+B-4x      2 client3   23.6 MB ping   524 dead-verdicts 2 distinct 8 | 0xa641:55 0x3ef3:51 0x942f:44 0x2999:37 0xd8ac:33 0x0db3:33 0xc671:29 0x9c2a:14
+B-4x      2 client4   98.9 MB ping   135 dead-verdicts 0 distinct 3 | 0x3ef3:100 0x942f:100 0x2999:100
+G-par     3 client5   34.0 MB ping  2985 dead-verdicts 0 distinct 3 | 0xb995:100 0x0442:100 0x3bf6:100
+B-4x      3 client1  103.6 MB ping   182 dead-verdicts 0 distinct 3 | 0x942f:100 0x2999:100 0xd8ac:100
+B-4x      3 client2    5.7 MB ping  1357 dead-verdicts 1 distinct 8 | 0x942f:58 0xd8ac:54 0xa641:45 0x2999:41 0x0db3:41 0xc671:25 0x3ef3:25 0x9c2a:8
+B-4x      3 client3   25.7 MB ping   346 dead-verdicts 1 distinct 8 | 0x0db3:50 0xc671:41 0xa641:41 0x3ef3:41 0xd8ac:37 0x2999:33 0x942f:33 0x9c2a:20
+B-4x      3 client4  103.2 MB ping   124 dead-verdicts 0 distinct 3 | 0x3ef3:100 0x942f:100 0x2999:100
+G-par     4 client5   87.4 MB ping   409 dead-verdicts 0 distinct 6 | 0xb995:94 0x0442:94 0x3bf6:94 0xf662:5 0x6cc9:5 0x2f62:5
+B-4x      4 client1  105.8 MB ping   190 dead-verdicts 0 distinct 3 | 0x942f:100 0x2999:100 0xd8ac:100
+B-4x      4 client2   19.0 MB ping   671 dead-verdicts 11 distinct 8 | 0x3ef3:59 0xa641:45 0xd8ac:38 0x2999:38 0x942f:35 0xc671:33 0x0db3:30 0x9c2a:19
+B-4x      4 client3    2.5 MB ping  1223 dead-verdicts 4 distinct 8 | 0xc671:50 0xd8ac:50 0x0db3:42 0x942f:42 0x2999:35 0x3ef3:35 0xa641:28 0x9c2a:14
+B-4x      4 client4  102.2 MB ping   128 dead-verdicts 0 distinct 3 | 0x3ef3:100 0x942f:100 0x2999:100
+G-par     5 client5   25.9 MB ping  2866 dead-verdicts 0 distinct 3 | 0xb995:100 0x0442:100 0x3bf6:100
+B-4x      5 client1  103.1 MB ping   181 dead-verdicts 0 distinct 3 | 0x942f:100 0x2999:100 0xd8ac:100
+B-4x      5 client2    7.0 MB ping   494 dead-verdicts 0 distinct 8 | 0x3ef3:44 0x2999:44 0x942f:44 0xd8ac:40 0xc671:36 0x9c2a:32 0xa641:32 0x0db3:28
+B-4x      5 client3    4.7 MB ping   452 dead-verdicts 0 distinct 8 | 0xc671:60 0x3ef3:45 0x942f:45 0x0db3:45 0xd8ac:40 0x9c2a:25 0x2999:20 0xa641:20
+B-4x      5 client4   92.3 MB ping   139 dead-verdicts 0 distinct 3 | 0x3ef3:100 0x942f:100 0x2999:100
+G-par     6 client5   46.8 MB ping  2461 dead-verdicts 0 distinct 3 | 0xb995:100 0x0442:100 0x3bf6:100
+B-4x      6 client1  101.3 MB ping   183 dead-verdicts 0 distinct 3 | 0x942f:100 0x2999:100 0xd8ac:100
+B-4x      6 client2   15.1 MB ping   404 dead-verdicts 0 distinct 8 | 0x3ef3:53 0x9c2a:46 0xa641:43 0x0db3:36 0x2999:36 0xd8ac:33 0x942f:33 0xd880:16
+B-4x      6 client3   69.8 MB ping   174 dead-verdicts 2 distinct 8 | 0x2999:55 0xa641:55 0x942f:48 0x0db3:44 0xd8ac:37 0x3ef3:37 0x9c2a:13 0xd880:6
+B-4x      6 client4  104.8 MB ping   136 dead-verdicts 0 distinct 3 | 0x3ef3:100 0x942f:100 0x2999:100
+G-par     7 client5   12.5 MB ping  2844 dead-verdicts 0 distinct 3 | 0xb995:100 0x0442:100 0x3bf6:100
+B-4x      7 client1   71.2 MB ping   180 dead-verdicts 1 distinct 7 | 0x942f:100 0x2999:100 0xd8ac:42 0x9c2a:23 0xd880:23 0xa641:4 0x0db3:4
+B-4x      7 client2   65.3 MB ping   184 dead-verdicts 2 distinct 8 | 0x3ef3:58 0x0db3:58 0xa641:50 0x942f:41 0xd880:33 0x2999:29 0x9c2a:20 0xd8ac:8
+B-4x      7 client3    3.6 MB ping   953 dead-verdicts 1 distinct 8 | 0x0db3:58 0x3ef3:48 0xa641:44 0x9c2a:41 0xd880:37 0x942f:37 0x2999:27 0xd8ac:3
+B-4x      7 client4  106.7 MB ping   131 dead-verdicts 0 distinct 4 | 0x3ef3:100 0x942f:100 0xd880:61 0x2999:38
+G-par     8 client5    0.0 MB ping   146 dead-verdicts 0 distinct 3 | 0xb995:100 0x0442:100 0x3bf6:100
+B-4x      8 client1   79.1 MB ping   137 dead-verdicts 0 distinct 8 | 0x942f:100 0x2999:100 0x0db3:27 0x3ef3:27 0x991a:16 0x9c2a:11 0xa641:11 0xd880:5
+B-4x      8 client2   19.1 MB ping  1198 dead-verdicts 1 distinct 8 | 0x942f:57 0x991a:46 0x2999:46 0x3ef3:38 0xd880:34 0xa641:34 0x0db3:30 0x9c2a:11
+B-4x      8 client3   15.3 MB ping   148 dead-verdicts 2 distinct 8 | 0x3ef3:58 0x2999:50 0xd880:41 0x0db3:37 0x991a:37 0x942f:29 0xa641:29 0x9c2a:16
+B-4x      8 client4  104.3 MB ping   128 dead-verdicts 0 distinct 3 | 0x3ef3:100 0x942f:100 0xd880:100
+C-mixed   1 client1   65.1 MB ping   132 dead-verdicts 0 distinct 8 | 0x942f:100 0x2999:100 0xd880:22 0xa641:22 0x991a:16 0x0db3:16 0x3ef3:11 0x9c2a:11
+G-snap    1 client5  107.3 MB ping    95 dead-verdicts 0 distinct 3 | 0x00ad:100 0x0442:100 0x6cc9:100
+C-mixed   1 client2   66.7 MB ping   144 dead-verdicts 1 distinct 8 | 0x0db3:52 0x942f:47 0xd880:42 0x2999:42 0x3ef3:33 0xa641:33 0x991a:33 0x9c2a:14
+C-mixed   1 client3   39.9 MB ping   752 dead-verdicts 1 distinct 8 | 0x3ef3:59 0x942f:43 0xd880:43 0xa641:40 0x991a:37 0x0db3:34 0x2999:31 0x9c2a:9
+C-mixed   1 client4   36.8 MB ping   313 dead-verdicts 0 distinct 6 | 0x942f:69 0x2999:52 0x3ef3:52 0x0db3:52 0xa641:39 0x9c2a:34
+C-mixed   2 client1   59.2 MB ping   133 dead-verdicts 0 distinct 8 | 0x942f:100 0x2999:100 0x0db3:36 0x9c2a:26 0x3ef3:15 0x991a:10 0xa641:5 0xd880:5
+C-mixed   2 client2    3.6 MB ping  1152 dead-verdicts 1 distinct 8 | 0x2999:53 0x0db3:50 0xd880:46 0x3ef3:38 0x991a:34 0xa641:30 0x942f:26 0x9c2a:19
+C-mixed   2 client3   46.3 MB ping   137 dead-verdicts 1 distinct 8 | 0xd880:54 0x942f:54 0x991a:45 0x0db3:45 0x3ef3:41 0x2999:32 0x9c2a:12 0xa641:12
+C-mixed   2 client4   13.8 MB ping   203 dead-verdicts 0 distinct 6 | 0x3ef3:65 0x0db3:60 0x9c2a:60 0xa641:45 0x942f:35 0x2999:35
+G-snap    2 client5  106.1 MB ping   138 dead-verdicts 0 distinct 3 | 0x00ad:100 0x0442:100 0x6cc9:100
+C-mixed   3 client1   22.4 MB ping   130 dead-verdicts 0 distinct 8 | 0x942f:100 0x2999:100 0xd880:27 0x3ef3:22 0x0db3:18 0x9c2a:13 0x991a:9 0xa641:9
+C-mixed   3 client2    0.0 MB ping   980 dead-verdicts 0 distinct 6 | 0x942f:50 0xd880:50 0x2999:50 0x3ef3:50 0xa641:50 0x9c2a:50
+C-mixed   3 client3   11.5 MB ping  1101 dead-verdicts 1 distinct 8 | 0xd880:54 0x2999:48 0x942f:45 0xa641:42 0x991a:36 0x0db3:33 0x3ef3:30 0x9c2a:9
+C-mixed   3 client4    7.4 MB ping   646 dead-verdicts 0 distinct 6 | 0x942f:65 0x2999:60 0x9c2a:52 0x0db3:47 0x3ef3:43 0xa641:30
+G-snap    3 client5  104.6 MB ping    93 dead-verdicts 0 distinct 3 | 0x00ad:100 0x0442:100 0x6cc9:100
+C-mixed   4 client1   73.0 MB ping   129 dead-verdicts 1 distinct 7 | 0x942f:100 0x2999:100 0xa641:38 0x3ef3:28 0x991a:14 0xd880:9 0x9c2a:9
+C-mixed   4 client2   50.2 MB ping   152 dead-verdicts 3 distinct 8 | 0x942f:55 0x0db3:48 0x2999:48 0xa641:44 0x3ef3:44 0x991a:24 0xd880:20 0x9c2a:13
+C-mixed   4 client3   42.5 MB ping   145 dead-verdicts 3 distinct 8 | 0x942f:53 0x3ef3:50 0xa641:40 0x0db3:40 0x991a:40 0x2999:36 0xd880:26 0x9c2a:13
+C-mixed   4 client4    9.6 MB ping   348 dead-verdicts 0 distinct 6 | 0x942f:75 0x0db3:50 0x2999:50 0xa641:45 0x9c2a:45 0x3ef3:35
+G-snap    4 client5  107.1 MB ping    95 dead-verdicts 1 distinct 4 | 0x00ad:100 0x6cc9:100 0x0442:95 0xf662:4
+C-mixed   5 client1   48.9 MB ping   136 dead-verdicts 2 distinct 8 | 0x2999:100 0x942f:92 0x0db3:23 0xa641:23 0x9c2a:23 0x3ef3:19 0x991a:15 0xa791:3
+C-mixed   5 client2    2.8 MB ping  1029 dead-verdicts 1 distinct 8 | 0x2999:52 0x942f:48 0xa641:48 0x9c2a:44 0x991a:32 0x3ef3:28 0x0db3:28 0xa791:20
+C-mixed   5 client3   35.5 MB ping   144 dead-verdicts 4 distinct 8 | 0x942f:51 0x2999:51 0x0db3:51 0xa641:41 0x991a:38 0x3ef3:32 0xa791:22 0x9c2a:9
+C-mixed   5 client4   11.4 MB ping   335 dead-verdicts 3 distinct 7 | 0x9c2a:55 0x3ef3:48 0x2999:48 0x0db3:44 0xa641:44 0xa791:37 0x942f:22
+G-snap    5 client5  103.1 MB ping   100 dead-verdicts 0 distinct 3 | 0x00ad:100 0x6cc9:100 0x0442:100
+C-mixed   6 client1    6.6 MB ping   908 dead-verdicts 0 distinct 8 | 0x942f:100 0x2999:100 0x991a:22 0x0db3:22 0xa641:16 0xa791:16 0x9c2a:11 0x3ef3:11
+C-mixed   6 client2   12.5 MB ping   376 dead-verdicts 1 distinct 8 | 0xa791:52 0x991a:43 0xa641:43 0x2999:39 0x3ef3:39 0x942f:34 0x0db3:30 0x9c2a:17
+C-mixed   6 client3    0.0 MB ping   120 dead-verdicts 0 distinct 8 | 0x942f:58 0x991a:54 0x3ef3:50 0xa641:45 0x2999:41 0x0db3:37 0xa791:8 0x9c2a:4
+C-mixed   6 client4   14.3 MB ping   138 dead-verdicts 0 distinct 7 | 0xa641:68 0x2999:54 0x3ef3:50 0x942f:45 0x0db3:45 0x9c2a:22 0xa791:13
+G-snap    6 client5  106.7 MB ping   100 dead-verdicts 0 distinct 3 | 0x00ad:100 0x6cc9:100 0x0442:100
+C-mixed   7 client1   19.1 MB ping   134 dead-verdicts 1 distinct 8 | 0x942f:100 0x2999:100 0xa641:26 0x3ef3:21 0x991a:17 0x9c2a:17 0xa791:8 0x0db3:8
+C-mixed   7 client2    8.5 MB ping   106 dead-verdicts 0 distinct 8 | 0x991a:47 0x942f:42 0x0db3:42 0xa641:36 0x2999:36 0x3ef3:36 0x9c2a:31 0xa791:26
+C-mixed   7 client3   90.1 MB ping   131 dead-verdicts 2 distinct 8 | 0x3ef3:55 0x0db3:55 0xa641:55 0x942f:51 0x2999:44 0x991a:25 0x9c2a:7 0xa791:3
+C-mixed   7 client4   55.7 MB ping   140 dead-verdicts 1 distinct 7 | 0x3ef3:69 0x942f:65 0x2999:47 0xa641:43 0x0db3:39 0x9c2a:26 0xa791:8
+G-snap    7 client5  102.0 MB ping   170 dead-verdicts 0 distinct 3 | 0x00ad:100 0x6cc9:100 0x0442:100
+C-mixed   8 client1   68.6 MB ping   118 dead-verdicts 0 distinct 8 | 0x942f:100 0x2999:42 0x0db3:39 0x3ef3:28 0x991a:25 0x9c2a:25 0xa641:21 0xf677:17
+C-mixed   8 client2   10.5 MB ping   565 dead-verdicts 1 distinct 8 | 0x942f:54 0xf677:54 0x3ef3:36 0x991a:36 0xa641:36 0x9c2a:31 0x0db3:31 0x2999:18
+C-mixed   8 client3    6.2 MB ping  1234 dead-verdicts 3 distinct 8 | 0x942f:69 0x0db3:57 0x3ef3:51 0x991a:45 0xa641:36 0xf677:24 0x9c2a:12 0x2999:3
+C-mixed   8 client4   24.5 MB ping   300 dead-verdicts 3 distinct 7 | 0x3ef3:66 0x9c2a:58 0xa641:54 0x942f:45 0x0db3:41 0xf677:29 0x2999:4
+G-snap    8 client5  105.4 MB ping   103 dead-verdicts 0 distinct 3 | 0x00ad:100 0x6cc9:100 0x0442:100
+E-reconnect  1 client1    3.6 MB ping  1414 dead-verdicts 3 distinct 8 | 0x942f:100 0x2999:94 0x991a:27 0x0db3:26 0xf677:20 0xa641:17 0x3ef3:13 0x9c2a:1
+E-reconnect  1 client2   20.2 MB ping   977 dead-verdicts 8 distinct 8 | 0xa641:53 0x3ef3:51 0xf677:50 0x0db3:46 0x2999:41 0x942f:35 0x9c2a:11 0x991a:10
+E-reconnect  1 client3   56.1 MB ping   186 dead-verdicts 4 distinct 8 | 0xf677:52 0xa641:50 0x3ef3:50 0x0db3:44 0x942f:38 0x991a:36 0x9c2a:13 0x2999:13
+E-reconnect  1 client4   31.1 MB ping   222 dead-verdicts 1 distinct 7 | 0x942f:64 0xa641:56 0x3ef3:56 0x0db3:44 0xf677:36 0x9c2a:24 0x2999:20
+E-reconnect  2 client1   74.7 MB ping   129 dead-verdicts 0 distinct 8 | 0x942f:100 0x2999:100 0x0db3:28 0x3ef3:24 0xa641:16 0xf677:16 0x9c2a:12 0x991a:4
+E-reconnect  2 client2   26.7 MB ping   340 dead-verdicts 2 distinct 8 | 0x0db3:46 0x942f:43 0x3ef3:40 0xf677:36 0x9c2a:36 0x991a:33 0x2999:33 0xa641:30
+E-reconnect  2 client3   71.6 MB ping   180 dead-verdicts 3 distinct 8 | 0xf677:50 0x0db3:46 0x991a:46 0x3ef3:43 0xa641:40 0x9c2a:26 0x2999:23 0x942f:23
+E-reconnect  2 client4   68.3 MB ping   208 dead-verdicts 2 distinct 7 | 0x2999:62 0x3ef3:48 0x0db3:48 0xa641:44 0xf677:44 0x942f:29 0x9c2a:22
+E-reconnect  3 client1   93.2 MB ping   132 dead-verdicts 0 distinct 8 | 0x942f:100 0x2999:100 0xa641:26 0xf677:21 0x991a:21 0x0db3:15 0x9c2a:10 0x3ef3:5
+E-reconnect  3 client2   10.6 MB ping   673 dead-verdicts 0 distinct 8 | 0x0db3:44 0x942f:44 0x3ef3:41 0x9c2a:41 0xf677:34 0x2999:34 0xa641:31 0x991a:27
+E-reconnect  3 client3   84.7 MB ping   172 dead-verdicts 2 distinct 8 | 0xf677:48 0x942f:48 0x991a:44 0xa641:40 0x3ef3:40 0x0db3:37 0x2999:25 0x9c2a:14
+E-reconnect  3 client4   73.9 MB ping   204 dead-verdicts 3 distinct 7 | 0xf677:65 0x942f:55 0x0db3:51 0xa641:44 0x2999:44 0x3ef3:27 0x9c2a:10
+E-reconnect  4 client1   12.0 MB ping   241 dead-verdicts 0 distinct 8 | 0x942f:100 0x2999:100 0x9c2a:27 0x3ef3:22 0x991a:16 0xf677:16 0xa641:11 0x0db3:5
+E-reconnect  4 client2   38.5 MB ping   256 dead-verdicts 4 distinct 8 | 0x991a:53 0xa641:53 0x2999:46 0x942f:39 0xf677:35 0x0db3:28 0x9c2a:28 0x3ef3:14
+E-reconnect  4 client3   60.0 MB ping   492 dead-verdicts 4 distinct 8 | 0x942f:54 0x991a:48 0xa641:48 0x0db3:42 0x2999:36 0xf677:36 0x3ef3:18 0x9c2a:15
+E-reconnect  4 client4   17.6 MB ping   623 dead-verdicts 5 distinct 7 | 0xa641:63 0xf677:60 0x2999:48 0x0db3:42 0x942f:39 0x9c2a:33 0x3ef3:12
+E-reconnect  5 client1   53.7 MB ping   128 dead-verdicts 0 distinct 8 | 0x942f:100 0x2999:100 0x3ef3:22 0xa641:22 0x9c2a:22 0x991a:11 0xf677:11 0x0db3:11
+E-reconnect  5 client2   75.3 MB ping   185 dead-verdicts 2 distinct 8 | 0x942f:53 0x991a:46 0x0db3:46 0xa641:42 0x2999:39 0xf677:35 0x3ef3:28 0x9c2a:7
+E-reconnect  5 client3   88.5 MB ping   142 dead-verdicts 1 distinct 8 | 0x942f:54 0x3ef3:54 0xa641:50 0x2999:50 0x0db3:33 0x991a:29 0xf677:25 0x9c2a:4
+E-reconnect  5 client4   82.1 MB ping   192 dead-verdicts 1 distinct 7 | 0x942f:64 0x0db3:52 0x2999:48 0x3ef3:48 0xf677:44 0xa641:40 0x9c2a:4
+E-reconnect  6 client1   65.7 MB ping   135 dead-verdicts 0 distinct 7 | 0x942f:100 0x2999:100 0x991a:33 0x3ef3:27 0x0db3:22 0xf677:11 0x9c2a:5
+E-reconnect  6 client2   68.8 MB ping   412 dead-verdicts 3 distinct 8 | 0x0db3:58 0xf677:45 0x2999:45 0xa641:41 0x942f:33 0x3ef3:33 0x991a:29 0x9c2a:12
+E-reconnect  6 client3   84.3 MB ping   198 dead-verdicts 0 distinct 8 | 0x0db3:59 0x3ef3:54 0xf677:45 0x991a:40 0x2999:36 0x942f:36 0xa641:22 0x9c2a:4
+E-reconnect  6 client4   81.9 MB ping   376 dead-verdicts 0 distinct 3 | 0xa641:100 0x3ef3:100 0x0db3:100

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uneven service on one exit: results and proposed actions</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d1f23; --muted: #5f6570; --line: #dcd9d1; --card: #ffffff;
+    --good: #1f7a4d; --mid: #b26a00; --bad: #b3322b; --accent: #2a5db0; --code: #f0eee8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171a; --fg: #e6e4de; --muted: #9aa0aa; --line: #30343a; --card: #1c1f23;
+      --good: #5cc48e; --mid: #e0a04a; --bad: #ee7a72; --accent: #7fa8ee; --code: #24282d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 8px; text-wrap: balance; }
+  h2 { font-size: 1.15rem; margin: 40px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+  p { margin: 0 0 12px; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .lead { font-size: 1.08rem; background: var(--card); border: 1px solid var(--line);
+          border-left: 4px solid var(--accent); padding: 14px 16px; border-radius: 6px; margin: 20px 0; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.88em;
+         font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.82rem; }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { height: 8px; border-radius: 4px; margin-top: 6px; min-width: 2px; }
+  .good { color: var(--good); } .mid { color: var(--mid); } .bad { color: var(--bad); }
+  .bar.good { background: var(--good); } .bar.mid { background: var(--mid); } .bar.bad { background: var(--bad); }
+  .tag { font-weight: 600; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  ol.actions > li { margin-bottom: 16px; }
+  ol.actions b { display: block; }
+  .ev { color: var(--muted); font-size: 0.92rem; }
+  .prio { font-size: 0.75rem; font-weight: 600; border: 1px solid currentColor; border-radius: 10px;
+          padding: 0 7px; margin-left: 6px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Why clients on one exit are served unevenly</h1>
+<p class="meta">Production network, 28 Nov 2026, 08:13 to 09:45 UTC. Five throwaway clients, exits GVPN-POR-1 and
+GVPN-GER-1, 120 downloads of 90 s each with one ping per second. Client stable 1.2.0 (hoprnet <code>fa69827</code>)
+and snapshot 1.2.1 (hoprnet <code>470809c</code>, contains PR #8760).</p>
+
+<p class="lead">What a client gets is decided by the relays in its <b>reply path set</b>: the three paths
+(exit, relay, client) it hands to the exit and rebuilds every 5 s. It is not decided by the exit, and not by
+how many clients share it.</p>
+
+<h2>Result</h2>
+<div class="scroll">
+<table>
+<tr><th>Reply path set during the download</th><th>Downloads</th><th>MB in 90 s: lowest / median / highest</th><th>Ping median</th></tr>
+<tr>
+  <td><span class="tag good">Fixed on three working relays</span><br>GVPN-POR-1<div class="bar good" style="width:98%"></div></td>
+  <td class="n">14</td><td class="n">81.9 / 103.2 / 106.8</td><td class="n">124 to 376 ms</td>
+</tr>
+<tr>
+  <td><span class="tag good">Fixed on three working relays</span><br>GVPN-GER-1, after a reconnect<div class="bar good" style="width:100%"></div></td>
+  <td class="n">7</td><td class="n">102.0 / 105.4 / 107.3</td><td class="n">93 to 170 ms</td>
+</tr>
+<tr>
+  <td><span class="tag bad">Fixed, at least one relay faulty</span><br>GVPN-GER-1, before the reconnect<div class="bar bad" style="width:29%"></div></td>
+  <td class="n">10</td><td class="n">0.0 / 30.6 / 71.7</td><td class="n">2.5 to 3.1 s in 8 of 10</td>
+</tr>
+<tr>
+  <td><span class="tag mid">Rotating over 6 to 8 relays</span><br>GVPN-POR-1<div class="bar mid" style="width:22%"></div></td>
+  <td class="n">87</td><td class="n">0.0 / 23.6 / 106.7</td><td class="n">0.1 to 1.4 s</td>
+</tr>
+</table>
+</div>
+<p class="ev">Bars show the median. About 105 MB in 90 s is the 9.6 Mbit/s cap. Direct downloads without the VPN
+ran at 407 to 502 Mbit/s.</p>
+
+<ul>
+  <li><b>Same exit, same 90 seconds, different sets.</b> Four clients downloading at once from GVPN-POR-1: the two
+      with fixed sets got a median of 102 and 104 MB, the two with rotating sets 16 and 10 MB (8 passes).</li>
+  <li><b>A client changes class when its set changes.</b> One client ran at 100 to 106 MB for six passes. Then a
+      payment channel closed, its third relay left the set, that slot began to rotate, and it fell to 71 MB and
+      later as low as 7 MB.</li>
+  <li><b>Concurrency is not needed.</b> Clients downloading alone got 0.4 to 68 MB, all with rotating sets.</li>
+  <li><b>Not specific to one exit.</b> The GVPN-GER-1 client was poor for 10 downloads and at the cap after a
+      reconnect gave it other relays.</li>
+  <li><b>Stalls are lost replies.</b> In stalled 30 s windows the session discarded 30 to 90% of its frames, and
+      the client logged <code>reason="surbs_not_returning"</code>.</li>
+  <li><b>PR #8760 does not settle it.</b> Stable against snapshot on rotating sets: median 20.8 against 19.4 MB
+      without reconnects, 46.1 against 72.8 MB with a reconnect before each pass. Not established either way.
+      The fix is active (its probes are logged), but these relays are intermittent, not dead: they return some
+      replies, are revived and are drawn again.</li>
+</ul>
+
+<h2>Proposed actions</h2>
+<ol class="actions">
+  <li><b>Check the weight of a relay that returns from a dead verdict <span class="prio bad">likely defect</span></b>
+      Such a relay is at times logged with a weight of 1.2 to 9.1, against 0.10 to 0.20 for working relays, on
+      both versions. That makes the relay that just failed the most likely pick.
+      <span class="ev">Where: <code>transport/hopr/src/path/planner.rs</code>, return path weighting. Seen for
+      <code>0x9c2a…</code>, <code>0x0db3…</code>, <code>0xa641…</code>, <code>0x2999…</code>.</span></li>
+
+  <li><b>Stop the reply set from rotating over unproven relays <span class="prio mid">design</span></b>
+      In a rotating set most candidates carry the same default weight (0.167) and the client draws a different
+      three at every 5 s rebuild, so every download keeps meeting the bad ones. Proposal: keep relays that
+      return replies and replace only one slot at a time for exploration.
+      <span class="ev">Evidence: fixed sets on working relays run at the cap; 23 of 24 sets were rotating in the
+      first 90 s after a reconnect.</span></li>
+
+  <li><b>Damp the dead/revived flapping <span class="prio mid">design</span></b>
+      One client logged 21 dead verdicts in 40 minutes, 11 of them for the same relay. A single returned reply
+      revives a relay. Proposal: lengthen the verdict with each repeat, or score relays by the share of replies
+      returned in place of a dead/alive flag.</li>
+
+  <li><b>Judge relays on delay too, not only on loss <span class="prio mid">design</span></b>
+      The poor fixed set on GVPN-GER-1 stayed poor for 10 downloads, with about 3 s ping in 8 of them, and the client judged none of its
+      three relays dead. Only a reconnect ended it. Proposal: a per-relay reply delay measure that feeds the
+      weight, and a set rebuild when the session's round trip stays far above normal.</li>
+
+  <li><b>Look at the relays that keep failing <span class="prio">operations</span></b>
+      <code>0x9c2a…</code> (announced as <code>test.ddns.hopr.online</code>), <code>0xa641…</code> and
+      <code>0x0db3…</code> were judged dead again and again by several clients. The name of the first suggests a
+      test node on the production network.</li>
+
+  <li><b>Read the exit and relay side <span class="prio">open question</span></b>
+      This test read only client logs. It does not show whether a faulty relay loses the replies or the exit
+      never sends them through it. Exit logs for the same window would decide this and say which relay of the
+      poor GVPN-GER-1 set (<code>0xb995…</code>, <code>0x0442…</code>, <code>0x3bf6…</code>) was at fault.</li>
+
+  <li><b>Find out what makes a set fixed <span class="prio">open question</span></b>
+      Two clients had fixed sets about 30 minutes after connecting; two that connected 7 minutes earlier did not.
+      Not explained. The answer says whether action 2 is a small change or a new mechanism.</li>
+</ol>
+
+<h2>Limits</h2>
+<ul>
+  <li>One run on one morning. On 27 Nov the bench saw the same exit serve 4 to 6 clients evenly.</li>
+  <li>The phases ran one after the other, so time and phase are confounded.</li>
+  <li>The proposals in actions 2 to 4 follow from the logs; none was tested as a code change.</li>
+</ul>
+
+<h2>How to tell the class from a client log</h2>
+<ul>
+  <li>Set <code>RUST_LOG=info,hopr_transport::path::planner=debug</code> in <code>/etc/gnosisvpn/gnosisvpn.env</code>.</li>
+  <li>Reply sets: <code>rebuilt weighted path collection</code> lines whose <code>source</code> is the exit and
+      whose last hop is the client. Count the distinct relays over a minute: three is fixed, more is rotating.</li>
+  <li>Verdicts: <code>relayer judged dead</code>, <code>relayer revived by a reply</code>,
+      <code>probe out through a relayer on probation</code> (snapshot only).</li>
+  <li>Loss: <code>session frames dropped in the last window</code> with <code>emitted=</code> and
+      <code>discarded=</code>.</li>
+</ul>
+<p class="ev">Full write-up, per-download table and scripts: <code>results/2026-11-28-portugal-session-classes/</code>
+and <code>repro/por-classes/</code> in the vpn-lab3 repository.</p>
+
+</main>
+</body>
+</html>
