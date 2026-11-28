@@ -44,14 +44,18 @@ are durations.
 The five pings after `connected`: 5 of 5 answered in runs 1, 3, 4 and 5 (average 75 to 94 ms), 1 of 5
 in run 2.
 
-- **Setting up the sessions takes about 5 s.** Four sessions are opened one after the other (probe,
-  registration, side-car, data), 1.2 to 1.5 s each. In run 1, the first connect after the worker
-  started, every session request was repeated twice (`the Exit has not answered the session request —
-  repeating it`) and the same steps took 14.8 s.
+- **Setting up the sessions takes about 5 s.** Four sessions are opened: probe, then registration
+  and side-car (requested within 0.1 s of each other), then data. Probe, registration and data take
+  1.2 to 1.5 s each from request to ready, the side-car about 2.2 s; it is ready 0.8 to 0.9 s after the
+  registration has ended. In run 1, the first connect after the worker started, the requests for the
+  probe, registration and side-car sessions were each repeated twice and the one for the data session
+  once (`the Exit has not answered the session request — repeating it`), and the same steps took
+  14.8 s.
 - **Paying takes about 18 s from tunnel up to the relayer's answer.** The proof itself is 4.1 to
   4.2 s (5.2 s the first time, when its files are loaded). The 6.6 to 9.3 s between `deposit
   buffered` and the start of the proof are not explained by the log at this level. `deposit_buffer_period`
-  is 500 ms.
+  is 500 ms. In run 1 this wait was 10.9 s, and the client logged `re-sent the requested SSA commitment
+  parts` four times in it (19.2 to 29.0 s).
 - **The exit serves 8 to 11 s after the relayer's answer.** According to the exit's journal (read by
   the exit's operator) it confirmed the deposits about 29, 31, 31 and 34 s after the connect command in
   runs 2 to 5, so about 6 to 10 s after the relayer's answer; the client saw the first data at most about 2.5 s
@@ -63,9 +67,12 @@ in run 2.
   `connected` came 1.2 s after the first data and that line was not logged; run 2 was 14 s faster.
 - **Run 1: connected before the client knew it had paid.** The client logged `the Curvy relayer is
   unreachable` once and the relayer's answer only 62 s after the connect command, after the disconnect.
-  The exit had confirmed the deposit at 20:53:55.7, 47 s after the connect command. So the first
-  submission arrived and its answer was lost on the side-car. The payment pool lost exactly five
-  deposits (29.707469256 wxHOPR = 5 × 5.941444608) over the five runs: nothing was paid twice.
+  The exit had confirmed the deposit at 20:53:55.7, 47 s after the connect command. So the
+  submission arrived, and the client's later request to the relayer failed at the moment the side-car
+  session closed, 0.7 s after `connected`. The payment pool fell by 29.707469256 wxHOPR over the five
+  runs (41.805723592 in the balance read after the preceding test at 20:46 UTC and in the worker log,
+  12.098254336 after run 5). Five deposits are 29.707223040; the remaining 0.000246216 is not
+  explained. A sixth deposit would be 5.94, so nothing was paid twice.
 
 ## How the steps are read from the log
 
@@ -92,8 +99,10 @@ in run 2.
 - **The same with a free allowance.** No run was made against this exit with the default allowance and
   this client, so the cost of `max_predeposit_packets = 0` in seconds is not measured.
 - **Release 1.2.0.** It does not connect to this exit at all with this setting: in one attempt at
-  20:35 UTC it held its deposit until `connected` (`pix deposits held held=true`), which needs a ping
-  through the tunnel, and stopped after 300 s in `verify_ping` with 0 bytes received.
+  20:35 UTC it logged `pix deposits held held=true` and no `pix deposits released` before the
+  disconnect (the snapshot logs the release 2 to 5 s after the hold in every run here), every ping
+  through the tunnel timed out, and it was stopped after 300 s in `verify_ping` with 0 bytes received.
+  No file of that attempt is in this folder.
 - The exit's confirmation times are given to the second and were reported by the exit's operator; no
   exit log is in this folder.
 

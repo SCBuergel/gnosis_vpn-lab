@@ -8,6 +8,7 @@ OUT_DIR/steps.tsv (one line per step, one column per run, seconds). Times count 
 moment connect5.sh issued `gnosis_vpn-ctl connect`. An empty cell: the event was not logged
 before the client reported the connection as established.
 """
+
 import datetime as dt
 import re
 import sys
@@ -38,12 +39,11 @@ def ts(text):
 
 def main(events_path, log_path, out_dir):
     events = [line.split(" ", 1) for line in open(events_path)]
-    starts = [(ts(t), int(m.group(1))) for t, rest in events
-              if (m := re.match(r"run (\d) connect-issued", rest))]
+    starts = [(ts(t), int(m.group(1))) for t, rest in events if (m := re.match(r"run (\d) connect-issued", rest))]
     ends = [ts(t) for t, rest in events if re.match(r"run \d disconnect$", rest.strip())]
     lines = [line for line in open(log_path) if line[:4] == "2026"]
     rows, steps = [], {}
-    for (t0, run), t1 in zip(starts, ends):
+    for (t0, run), t1 in zip(starts, ends, strict=True):
         seen = []
         for line in lines:
             t = ts(line)

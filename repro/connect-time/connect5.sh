@@ -6,7 +6,9 @@ ev(){ echo "$(date -u +%FT%T.%3NZ) $*" >> events.log; }
 getent ahostsv4 api.curvy.box | awk '{print $1}' | sort -u > curvy-ips.txt
 ev start-client; ctl start-client 60m >> events.log 2>&1
 for i in $(seq 150); do ctl -o json status > st.json 2>/dev/null; python3 -c "import json,sys;d=json.load(open('st.json'))['data'];sys.exit(0 if d['run_mode']['type']=='running' and 'bonnie-prince-charlie-cp8u' in json.dumps(d['destinations']) else 1)" 2>/dev/null && break; sleep 2; done
-ev worker-running; ctl -o json balance > balance-before.json 2>&1
+ev worker-running
+# Added after the run of 2026-11-28, whose balance-before.json said "channel list still loading".
+for i in $(seq 30); do ctl -o json balance > balance-before.json 2>&1; grep -q '"available"' balance-before.json && break; sleep 2; done
 for n in 1 2 3 4 5; do
   ev "run $n connect-issued"; ctl connect bonnie-prince-charlie-cp8u > /dev/null 2>&1; ev "run $n connect-returned"
   T0=$SECONDS; OK=0; PREV=

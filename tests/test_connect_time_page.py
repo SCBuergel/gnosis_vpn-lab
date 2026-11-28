@@ -1,4 +1,5 @@
 """The step table in a connect-time write-up equals the steps.tsv next to it."""
+
 from pathlib import Path
 
 import pytest
@@ -23,6 +24,7 @@ def test_readme_table_equals_steps(steps):
 @pytest.mark.parametrize("steps", PAGES, ids=lambda p: p.parent.name)
 def test_no_address_in_folder(steps):
     import re
+
     for path in steps.parent.iterdir():
         if path.is_file():
             assert not re.search(r"\b\d{1,3}(\.\d{1,3}){3}\b", path.read_text()), path.name
