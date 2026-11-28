@@ -105,15 +105,14 @@ ran at 407 to 502 Mbit/s.</p>
 
 <h2>Proposed actions</h2>
 <ol class="actions">
-  <li><b>Explain the very high weights of some reply paths <span class="prio bad">possible defect</span></b>
-      486 reply-set candidates carry a weight of 1.06 to 9.63, against mostly 0.10 to 0.20, on both versions.
-      Most are for relays the clients keep judging dead, which makes those the most likely pick. A dead
-      verdict is not needed for it: 126 are for a relay that client had not judged dead before. The cause was
-      not looked for.
-      <span class="ev">Where: <code>transport/hopr/src/path/planner.rs</code>, return path weighting. Seen for
-      <code>0x9c2a…</code> (256), <code>0x0db3…</code> (110), <code>0x3ef3…</code> (104),
-      <code>0x2999…</code> (12), <code>0xa641…</code> (4). 105 came within 5 minutes after a dead verdict for
-      that relay.</span></li>
+  <li><b>Do not give a slot to a relay the weights reject <span class="prio bad">corrected</span></b>
+      An earlier version of this page reported reply paths with very high weights (1.06 to 9.63). That was
+      wrong: the values are near zero, written in the log like <code>5.27e-6</code>, and the script had
+      dropped the exponent. They belong to relays under a dead verdict or on probation that still hold one
+      of the three slots: 1,761 of 7,173 reply-set rebuilds had at least one candidate below 0.01.
+      <span class="ev">Where: <code>transport/hopr/src/path/selector.rs</code>, <code>prune_for_consistency</code>
+      ranks by probe latency before the weights are looked at. Root cause and suggested fixes:
+      <code>results/2026-11-28-reply-set-root-cause/</code>.</span></li>
 
   <li><b>Stop the reply set from rotating over unproven relays <span class="prio mid">design</span></b>
       In a rotating set most candidates carry the same default weight (0.167) and the client draws a different
