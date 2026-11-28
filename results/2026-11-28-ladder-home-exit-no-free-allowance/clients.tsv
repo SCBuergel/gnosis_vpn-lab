@@ -1,0 +1,7 @@
+client	connect_time_s	idle_ping_mean_ms	idle_ping_received_of_30	direct_mbit_s
+client1	177.48	125	30	333
+client2	82.1	112	30	492
+client3	82.14	183	27	386
+client4	82.23	136	29	421
+client5	60.57	189	25	357
+client6	control_timeout			382
