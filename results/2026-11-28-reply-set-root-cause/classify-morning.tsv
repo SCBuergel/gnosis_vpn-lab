@@ -117,10 +117,3 @@ E-reconnect	6	client1	65.7	7	0.33	0.33	0.56	18
 E-reconnect	6	client2	68.8	8	1.54	1.0	0.04	24
 E-reconnect	6	client3	84.3	8	2	1.0	0.05	22
 E-reconnect	6	client4	81.9	3	0	0.0	0	20
-
-3 relays (fixed): 30 downloads; median MB 102.1; unmeasured candidates per rebuild: median 0.00, range 0.00 to 0.00; downloads with none at all: 30; near-zero per rebuild: mean 0.00
-4+ relays (rotating): 88 downloads; median MB 25.1; unmeasured candidates per rebuild: median 1.51, range 0.00 to 2.74; downloads with none at all: 3; near-zero per rebuild: mean 0.27
-rotating, unmeasured per rebuild 0 to 0.5: 17 downloads, median MB 65.7
-rotating, unmeasured per rebuild 0.5 to 1.5: 23 downloads, median MB 12.9
-rotating, unmeasured per rebuild 1.5 to 2.5: 45 downloads, median MB 30.0
-rotating, unmeasured per rebuild 2.5 to 3.01: 3 downloads, median MB 23.6

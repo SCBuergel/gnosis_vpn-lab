@@ -96,9 +96,11 @@ about the versions either.
 - **Near-zero weights (corrected):** 486 candidates of reply sets carry a weight below 0.0001,
   written in the log like `5.27e-6`: `0x9c2a…` (256), `0x0db3…` (110), `0x3ef3…` (104), `0x2999…` (12),
   `0xa641…` (4). An earlier version of this page reported them as weights of 1.06 to 9.63 and called
-  them unexplained; the script had dropped the exponent. They are relays under a dead verdict or on
-  probation that still hold one of the three slots. Counting every weight below 0.01, 1,761 of the
-  7,173 reply-set rebuilds had at least one such candidate. See
+  them unexplained; the script had dropped the exponent. 105 of them come within 5 minutes after the
+  client judged that relay dead and 255 later than that; 126 are for a relay the client had not judged
+  dead before. The planner has two floors that give such weights (an edge that probes measured dead,
+  a relay on probation); these candidates still hold one of the three slots. Counting every weight
+  below 0.01, 1,761 of the 7,173 reply-set rebuilds had at least one such candidate. See
   `../2026-11-28-reply-set-root-cause/`, which also explains why a set is fixed or rotating.
 
 ## Not shown

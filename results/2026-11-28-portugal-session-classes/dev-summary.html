@@ -105,13 +105,14 @@ ran at 407 to 502 Mbit/s.</p>
 
 <h2>Proposed actions</h2>
 <ol class="actions">
-  <li><b>Do not give a slot to a relay the weights reject <span class="prio bad">corrected</span></b>
+  <li><b>Do not give a slot to a candidate the weights reject <span class="prio bad">corrected</span></b>
       An earlier version of this page reported reply paths with very high weights (1.06 to 9.63). That was
       wrong: the values are near zero, written in the log like <code>5.27e-6</code>, and the script had
-      dropped the exponent. They belong to relays under a dead verdict or on probation that still hold one
-      of the three slots: 1,761 of 7,173 reply-set rebuilds had at least one candidate below 0.01.
+      dropped the exponent. The planner has two floors that give such weights (an edge that probes
+      measured dead, a relay on probation), and these candidates still hold one of the three slots: 1,761
+      of 7,173 reply-set rebuilds had at least one candidate below 0.01.
       <span class="ev">Where: <code>transport/hopr/src/path/selector.rs</code>, <code>prune_for_consistency</code>
-      ranks by probe latency before the weights are looked at. Root cause and suggested fixes:
+      cuts the candidates to three without looking at their weights. Root cause and suggested fixes:
       <code>results/2026-11-28-reply-set-root-cause/</code>.</span></li>
 
   <li><b>Stop the reply set from rotating over unproven relays <span class="prio mid">design</span></b>

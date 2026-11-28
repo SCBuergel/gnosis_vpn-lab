@@ -15,7 +15,6 @@ def epoch(s):
 
 
 sets = collections.defaultdict(list)
-dead = collections.defaultdict(list)
 for path in glob.glob(os.path.join(base, "paths", "*.log.gz")):
     client = os.path.basename(path).split(".")[0]
     for line in gzip.open(path, "rt", errors="replace"):
