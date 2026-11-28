@@ -33,17 +33,18 @@ No download was complete: each was stopped at the 90 s deadline, as the test int
 - **The total stops growing at about 31 Mbit/s, reached with 4 clients.** With 5 clients the total is
   the same and the share per client falls to 4.1 to 7.9 Mbit/s, with ping means of 0.7 to 1.3 s.
 - **Alone or in a pair, a client gets 9.4 to 10.8 Mbit/s;** the third of three gets 7.3.
-- **The ping means of rungs 1 and 2 are raised by a few replies of 3 to 5.6 s;** the medians are 137,
-  322 and 311 ms there, against about 580 ms in rung 4.
+- **The ping means of rungs 1 and 2 are raised by slow replies:** 18, 15 and 16 replies of 1 s or
+  more out of 81, 87 and 88, the longest 5.6, 3.3 and 3.7 s. The medians are 137, 322 and 311 ms
+  there, against about 580 ms in rung 4.
 - **Client 6 never connected** (`control_timeout`: not connected after 240 s), so rung 6 did not
-  run. At the timeout it was in the phase `VerifyPing`, the ping through the tunnel, with the probe
+  run. At the timeout it was in the phase `VerifyPing`, which by its name is the ping through the tunnel, with the probe
   `ready` and the route `routable`; its worker had logged two probe timeouts (`check=Version` at
   21:07:30, `check=Load` at 21:08:33 UTC). The exit's slot count went from 5 to 6 in use at rung 3
   while 5 clients were connected. Why the ping did not pass was not found; the full worker log was not
   kept.
-- **The clients were not the limit of the total.** The same clients carried 10.8 Mbit/s each in rungs
-  2 and 3 and used less CPU at the lower rates of rungs 4 and 5 (CPU busy 12 to 31% of 4 vCPUs on
-  average over the rungs). Direct downloads from the origin without the VPN ran at 333 to 492 Mbit/s.
+- **The clients were not the limit of the total.** Clients 1 and 2 carried 10.2 to 10.8 Mbit/s each in
+  rungs 2 and 3 and 6.9 to 8.1 with less CPU in rungs 4 and 5; clients 3 to 5 are machines of the same
+  size. CPU busy was 12 to 31% of 4 vCPUs on average over the rungs. Direct downloads from the origin without the VPN ran at 333 to 492 Mbit/s.
 
 | Client | Time to connect (s) | Idle tunnel ping before rung 1: mean (ms), answered of 30 |
 | --- | --- | --- |
