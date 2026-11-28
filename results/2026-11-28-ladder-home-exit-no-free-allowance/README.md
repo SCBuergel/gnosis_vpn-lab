@@ -22,7 +22,8 @@ not used because it does not connect to this exit with this setting (see
 ![Download speed of every client over time, by concurrent clients](charts/overview.png)
 
 _One column per rung (1 to 5 clients at once, rung 6 not measured), one stripe per client, time from
-bottom to top; the colour is that client's Mbit/s in each second, and Σ is the rung's total. Rendered
+bottom to top; the colour is that client's Mbit/s in each second, and Σ is the rung's total. Red is a second
+with 0 Mbit/s. Rendered
 by gnosis_vpn-bench at `224d06f` from the recording._
 
 | Clients at once | Total Mbit/s | Per client Mbit/s | Ping mean per client (ms) | Status |
@@ -38,6 +39,10 @@ No download was complete: each was stopped at the 90 s deadline, as the test int
 
 - **The total stops growing at about 31 Mbit/s, reached with 4 clients.** With 5 clients the total is
   the same and the share per client falls to 4.1 to 7.9 Mbit/s, with ping means of 0.7 to 1.3 s.
+- **The newest client of a rung starts late.** Client 3 received nothing in the first 2 s of rung 3,
+  client 4 in the first 4 s of rung 4 and client 5 in the first 12 s of rung 5. Over the 78 s in which
+  it received data, client 5 ran at about 4.7 Mbit/s, not 4.1. In rung 2 the two clients received
+  nothing in the last 3 and 2 s.
 - **Alone or in a pair, a client gets 9.4 to 10.8 Mbit/s;** the third of three gets 7.3.
 - **The ping means of rungs 1 and 2 are raised by slow replies:** 18, 15 and 16 replies of 1 s or
   more out of 81, 87 and 88, the longest 5.6, 3.3 and 3.7 s. The medians are 137, 322 and 311 ms
