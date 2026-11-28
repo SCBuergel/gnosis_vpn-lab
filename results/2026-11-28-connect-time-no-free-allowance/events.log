@@ -1,0 +1,34 @@
+2026-11-28T20:53:02.153Z start-client
+Worker client started
+2026-11-28T20:53:08.529Z worker-running
+2026-11-28T20:53:08.544Z run 1 connect-issued
+2026-11-28T20:53:08.562Z run 1 connect-returned
+2026-11-28T20:54:04.919Z run 1 connected=1
+5 packets transmitted, 5 received, 0% packet loss, time 1203ms rtt min/avg/max/mdev = 60.289/74.675/85.541/9.432 ms 
+2026-11-28T20:54:06.216Z run 1 disconnect
+2026-11-28T20:54:06.321Z run 1 disconnected
+2026-11-28T20:54:36.327Z run 2 connect-issued
+2026-11-28T20:54:36.349Z run 2 connect-returned
+2026-11-28T20:55:08.883Z run 2 connected=1
+5 packets transmitted, 1 received, 80% packet loss, time 1209ms rtt min/avg/max/mdev = 71.526/71.526/71.526/0.000 ms 
+2026-11-28T20:55:10.449Z run 2 disconnect
+2026-11-28T20:55:10.615Z run 2 disconnected
+2026-11-28T20:55:40.621Z run 3 connect-issued
+2026-11-28T20:55:40.643Z run 3 connect-returned
+2026-11-28T20:56:27.592Z run 3 connected=1
+5 packets transmitted, 5 received, 0% packet loss, time 1202ms rtt min/avg/max/mdev = 73.993/86.342/111.354/14.568 ms 
+2026-11-28T20:56:28.947Z run 3 disconnect
+2026-11-28T20:56:29.097Z run 3 disconnected
+2026-11-28T20:56:59.103Z run 4 connect-issued
+2026-11-28T20:56:59.124Z run 4 connect-returned
+2026-11-28T20:57:45.804Z run 4 connected=1
+5 packets transmitted, 5 received, 0% packet loss, time 1204ms rtt min/avg/max/mdev = 67.854/94.331/131.889/20.800 ms 
+2026-11-28T20:57:47.128Z run 4 disconnect
+2026-11-28T20:57:47.254Z run 4 disconnected
+2026-11-28T20:58:17.260Z run 5 connect-issued
+2026-11-28T20:58:17.279Z run 5 connect-returned
+2026-11-28T20:59:03.948Z run 5 connected=1
+5 packets transmitted, 5 received, 0% packet loss, time 1202ms rtt min/avg/max/mdev = 71.891/90.604/112.610/13.413 ms 
+2026-11-28T20:59:05.280Z run 5 disconnect
+2026-11-28T20:59:05.400Z run 5 disconnected
+2026-11-28T20:59:35.425Z done

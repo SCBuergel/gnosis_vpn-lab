@@ -1,0 +1,18 @@
+step	run1	run2	run3	run4	run5
+probe session opens	4.2	1.2	1.3	1.2	1.2
+exit check until probe ready	2.8	0.2	0.2	0.2	0.2
+registration session opens	4.3	1.3	1.2	1.4	1.2
+WireGuard key registered	0.7	0.1	0.1	0.1	0.1
+side-car session ready	0.2	0.9	0.9	0.8	0.9
+data session opens	2.6	1.5	1.5	1.5	1.5
+TUNNEL UP AFTER	14.8	5.1	5.2	5.2	5.1
+wait before the proof starts	10.9	6.6	6.9	9.3	8.2
+payment proof	5.2	4.2	4.2	4.2	4.1
+proof done until relayer answers		7.3	6.7	4.7	6.8
+DEPOSIT RELAYED AFTER		23.2	22.9	23.4	24.2
+relayer answer until first data from exit		8.1	8.5	8.6	11.1
+FIRST DATA FROM EXIT AFTER	49.3	31.3	31.4	32.0	35.3
+first data until connected	6.9	1.2	15.2	14.6	11.1
+CONNECTED AFTER	56.2	32.5	46.6	46.6	46.5
+first tunnel ping timeout after	33.0	23.3	23.5	23.4	23.3
+holding user traffic logged after	52.1		42.5	42.5	42.4

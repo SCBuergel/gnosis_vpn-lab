@@ -1,0 +1,107 @@
+run	seconds	event	detail
+1	0.03	session_request	936d168b719639db40ad
+1	1.03	session_request_repeated	1
+1	3.03	session_request_repeated	2
+1	4.21	session_ready	936d168b719639db40ad 7
+1	7.00	probe_ready	
+1	7.00	establishing	
+1	7.00	session_request	aa996973f15a9c0e427c
+1	7.09	session_request	87f8109e87029a56cf8a
+1	8.00	session_request_repeated	1
+1	8.10	session_request_repeated	1
+1	10.01	session_request_repeated	2
+1	10.10	session_request_repeated	2
+1	11.27	session_ready	87f8109e87029a56cf8a 7
+1	11.95	session_ended	87f8109e87029a56cf8a
+1	12.19	session_ready	aa996973f15a9c0e427c 14
+1	12.19	sidecar_open	
+1	12.19	session_request	a7ae6731aafcaa3a2830
+1	13.19	session_request_repeated	1
+1	14.77	deposit_buffered	
+1	14.80	session_ready	a7ae6731aafcaa3a2830 182
+1	19.22	commitment_parts_resent	20
+1	22.63	commitment_parts_resent	8
+1	25.87	commitment_parts_resent	2
+1	28.97	commitment_parts_resent	1
+1	30.88	proof_done	5154
+1	33.01	tunnel_ping_timeout	1
+1	49.28	first_data_from_exit	26.324554226
+1	52.08	holding_user_traffic	
+1	56.17	connected	
+1	56.91	relayer_unreachable	
+1	56.91	session_ended	aa996973f15a9c0e427c
+2	0.03	session_request	3e200717992e3931c3cb
+2	1.20	session_ready	3e200717992e3931c3cb 7
+2	1.40	probe_ready	
+2	1.40	establishing	
+2	1.44	session_request	ba9ef4562b19667aead5
+2	1.48	session_request	a80ecbbae3bb8e7978ce
+2	2.65	session_ready	a80ecbbae3bb8e7978ce 7
+2	2.72	session_ended	a80ecbbae3bb8e7978ce
+2	3.62	session_ready	ba9ef4562b19667aead5 14
+2	3.62	sidecar_open	
+2	3.62	session_request	bc14e59a401b3e2fb7da
+2	5.00	deposit_buffered	
+2	5.10	session_ready	bc14e59a401b3e2fb7da 175
+2	15.88	proof_done	4181
+2	23.19	deposit_relayed	
+2	23.30	tunnel_ping_timeout	1
+2	31.27	first_data_from_exit	11.997774558
+2	32.46	connected	
+3	0.03	session_request	91cc3b0b9660d3af02eb
+3	1.30	session_ready	91cc3b0b9660d3af02eb 7
+3	1.52	probe_ready	
+3	1.52	establishing	
+3	1.56	session_request	c28f40c95cce4b2711d0
+3	1.60	session_request	223bdae3ace896f4b8f9
+3	2.77	session_ready	223bdae3ace896f4b8f9 7
+3	2.83	session_ended	223bdae3ace896f4b8f9
+3	3.73	session_ready	c28f40c95cce4b2711d0 14
+3	3.73	sidecar_open	
+3	3.73	session_request	8c268c98bbcb731fda08
+3	5.20	deposit_buffered	
+3	5.20	session_ready	8c268c98bbcb731fda08 175
+3	16.28	proof_done	4154
+3	22.94	deposit_relayed	
+3	23.46	tunnel_ping_timeout	1
+3	31.44	first_data_from_exit	18.097646281
+3	42.53	holding_user_traffic	
+3	46.61	connected	
+4	0.03	session_request	1aae7dad41676cb17182
+4	1.22	session_ready	1aae7dad41676cb17182 7
+4	1.42	probe_ready	
+4	1.42	establishing	
+4	1.49	session_request	a0e74c794456dab932e4
+4	1.59	session_request	168b08c56d6563fa23a6
+4	2.78	session_ready	168b08c56d6563fa23a6 7
+4	2.85	session_ended	168b08c56d6563fa23a6
+4	3.67	session_ready	a0e74c794456dab932e4 14
+4	3.67	sidecar_open	
+4	3.67	session_request	a03f19a6148962a06d78
+4	5.15	session_ready	a03f19a6148962a06d78 175
+4	5.19	deposit_buffered	
+4	18.70	proof_done	4209
+4	23.36	deposit_relayed	
+4	23.44	tunnel_ping_timeout	1
+4	32.00	first_data_from_exit	18.647740605
+4	42.51	holding_user_traffic	
+4	46.60	connected	
+5	0.03	session_request	85a8922de0ca6133ecf0
+5	1.20	session_ready	85a8922de0ca6133ecf0 7
+5	1.40	probe_ready	
+5	1.40	establishing	
+5	1.43	session_request	9f40b4762490ee57e2d5
+5	1.47	session_request	a2c1b2f6459051f0a3e2
+5	2.65	session_ready	a2c1b2f6459051f0a3e2 7
+5	2.72	session_ended	a2c1b2f6459051f0a3e2
+5	3.60	session_ready	9f40b4762490ee57e2d5 14
+5	3.60	sidecar_open	
+5	3.60	session_request	d7492d9a65eaa1935c45
+5	5.01	deposit_buffered	
+5	5.08	session_ready	d7492d9a65eaa1935c45 175
+5	17.44	proof_done	4149
+5	23.30	tunnel_ping_timeout	1
+5	24.22	deposit_relayed	
+5	35.35	first_data_from_exit	22.099976858
+5	42.37	holding_user_traffic	
+5	46.47	connected	

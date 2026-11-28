@@ -1,0 +1,37 @@
+2026-11-28T20:53:08.624Z run 1 connecting {"type": "init"} {"type": "checking_exit"} null None None
+2026-11-28T20:53:15.905Z run 1 connecting {"type": "register_wg"} {"type": "securing"} null None None
+2026-11-28T20:53:20.977Z run 1 connecting {"type": "opening_ping"} {"type": "opening_tunnel"} null None None
+2026-11-28T20:53:23.639Z run 1 connecting {"type": "verify_ping"} {"type": "paying", "payment": {"type": "requested"}} {"type": "payment_pending"} 1 0
+2026-11-28T20:54:00.683Z run 1 connecting {"type": "awaiting_payment"} {"type": "paying", "payment": {"type": "requested"}} {"type": "payment_pending"} 1 0
+2026-11-28T20:54:04.916Z run 1 connected null null {"type": "payment_pending"} 1 0
+2026-11-28T20:54:36.415Z run 2 connecting {"type": "init"} {"type": "checking_exit"} null None None
+2026-11-28T20:54:37.870Z run 2 connecting {"type": "register_wg"} {"type": "securing"} null None None
+2026-11-28T20:54:40.032Z run 2 connecting {"type": "opening_ping"} {"type": "opening_tunnel"} null None None
+2026-11-28T20:54:41.590Z run 2 connecting {"type": "establish_wg_tunnel"} {"type": "paying", "payment": {"type": "requested"}} {"type": "payment_pending"} 1 0
+2026-11-28T20:54:41.955Z run 2 connecting {"type": "verify_ping"} {"type": "paying", "payment": {"type": "requested"}} {"type": "payment_pending"} 1 0
+2026-11-28T20:54:59.683Z run 2 connecting {"type": "verify_ping"} {"type": "paying", "payment": {"type": "sent"}} {"type": "funded"} 1 1
+2026-11-28T20:55:08.878Z run 2 connected null null {"type": "funded"} 1 1
+2026-11-28T20:55:40.703Z run 3 connecting {"type": "init"} {"type": "checking_exit"} null None None
+2026-11-28T20:55:42.522Z run 3 connecting {"type": "register_wg"} {"type": "securing"} null None None
+2026-11-28T20:55:44.754Z run 3 connecting {"type": "opening_ping"} {"type": "opening_tunnel"} null None None
+2026-11-28T20:55:45.995Z run 3 connecting {"type": "establish_wg_tunnel"} {"type": "paying", "payment": {"type": "requested"}} {"type": "payment_pending"} 1 0
+2026-11-28T20:55:46.362Z run 3 connecting {"type": "verify_ping"} {"type": "paying", "payment": {"type": "requested"}} {"type": "payment_pending"} 1 0
+2026-11-28T20:56:04.314Z run 3 connecting {"type": "verify_ping"} {"type": "paying", "payment": {"type": "sent"}} {"type": "funded"} 1 1
+2026-11-28T20:56:23.518Z run 3 connecting {"type": "awaiting_payment"} {"type": "paying", "payment": {"type": "sent"}} {"type": "funded"} 1 1
+2026-11-28T20:56:27.588Z run 3 connected null null {"type": "funded"} 1 1
+2026-11-28T20:56:59.180Z run 4 connecting {"type": "init"} {"type": "checking_exit"} null None None
+2026-11-28T20:57:00.686Z run 4 connecting {"type": "gather_peer_ips"} {"type": "checking_exit"} null None None
+2026-11-28T20:57:01.057Z run 4 connecting {"type": "register_wg"} {"type": "securing"} null None None
+2026-11-28T20:57:03.019Z run 4 connecting {"type": "opening_ping"} {"type": "opening_tunnel"} null None None
+2026-11-28T20:57:04.598Z run 4 connecting {"type": "verify_ping"} {"type": "paying", "payment": {"type": "requested"}} {"type": "payment_pending"} 1 0
+2026-11-28T20:57:22.719Z run 4 connecting {"type": "verify_ping"} {"type": "paying", "payment": {"type": "sent"}} {"type": "funded"} 1 1
+2026-11-28T20:57:41.768Z run 4 connecting {"type": "awaiting_payment"} {"type": "paying", "payment": {"type": "sent"}} {"type": "funded"} 1 1
+2026-11-28T20:57:45.802Z run 4 connected null null {"type": "funded"} 1 1
+2026-11-28T20:58:17.347Z run 5 connecting {"type": "init"} {"type": "checking_exit"} null None None
+2026-11-28T20:58:18.784Z run 5 connecting {"type": "register_wg"} {"type": "securing"} null None None
+2026-11-28T20:58:20.983Z run 5 connecting {"type": "opening_ping"} {"type": "opening_tunnel"} null None None
+2026-11-28T20:58:22.533Z run 5 connecting {"type": "establish_wg_tunnel"} {"type": "paying", "payment": {"type": "requested"}} {"type": "payment_pending"} 1 0
+2026-11-28T20:58:22.892Z run 5 connecting {"type": "verify_ping"} {"type": "paying", "payment": {"type": "requested"}} {"type": "payment_pending"} 1 0
+2026-11-28T20:58:42.941Z run 5 connecting {"type": "verify_ping"} {"type": "paying", "payment": {"type": "sent"}} {"type": "funded"} 1 1
+2026-11-28T20:58:59.724Z run 5 connecting {"type": "awaiting_payment"} {"type": "paying", "payment": {"type": "sent"}} {"type": "funded"} 1 1
+2026-11-28T20:59:03.945Z run 5 connected null null {"type": "funded"} 1 1
