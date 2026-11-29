@@ -1,0 +1,54 @@
+BASE packaged                                  n= 30 lowest   0.0 median  20.9 highest  91.1 under 60 MB  24
+BASE packaged                                  relays per download, median 8.0; set changes, median 19.0; 0x9c2a in the set in 26 of 30
+S stock                                        n= 38 lowest   0.0 median  70.0 highest  98.3 under 60 MB  18
+S stock                                        relays per download, median 8.0; set changes, median 18.5; 0x9c2a in the set in 21 of 38
+S sticky                                       n= 38 lowest  59.8 median  96.0 highest 106.9 under 60 MB   1
+S sticky                                       relays per download, median 3.0; set changes, median 0.0; 0x9c2a in the set in 1 of 38
+T stock                                        n= 36 lowest   0.0 median  44.5 highest 102.4 under 60 MB  21
+T stock                                        relays per download, median 8.0; set changes, median 24.5; 0x9c2a in the set in 29 of 36
+T rank                                         n= 36 lowest   0.1 median  92.1 highest 104.2 under 60 MB   5
+T rank                                         relays per download, median 5.0; set changes, median 15.0; 0x9c2a in the set in 2 of 36
+T sticky                                       n= 35 lowest  12.6 median  95.9 highest 106.4 under 60 MB   5
+T sticky                                       relays per download, median 3; set changes, median 0; 0x9c2a in the set in 0 of 35
+U stock                                        n= 36 lowest   0.0 median  26.6 highest 106.2 under 60 MB  21
+U stock                                        relays per download, median 8.0; set changes, median 24.5; 0x9c2a in the set in 24 of 36
+U rank                                         n= 36 lowest   0.0 median  86.2 highest 105.2 under 60 MB   6
+U rank                                         relays per download, median 6.0; set changes, median 18.0; 0x9c2a in the set in 1 of 36
+U sticky                                       n= 35 lowest   0.4 median  92.2 highest 107.0 under 60 MB   3
+U sticky                                       relays per download, median 3; set changes, median 0; 0x9c2a in the set in 2 of 35
+
+all rounds, stock                              n=110 lowest   0.0 median  44.5 highest 106.2 under 60 MB  60
+all rounds, stock                              relays per download, median 8.0; set changes, median 23.0; 0x9c2a in the set in 74 of 110
+all rounds, rank                               n= 72 lowest   0.0 median  90.6 highest 105.2 under 60 MB  11
+all rounds, rank                               relays per download, median 5.0; set changes, median 16.0; 0x9c2a in the set in 3 of 72
+all rounds, sticky                             n=108 lowest   0.4 median  95.2 highest 107.0 under 60 MB   9
+all rounds, sticky                             relays per download, median 3.0; set changes, median 0.0; 0x9c2a in the set in 3 of 108
+
+downloads with reply-set figures: 290
+0x9c2a never in the set                        n=210 lowest   0.0 median  93.3 highest 107.0 under 60 MB  22
+0x9c2a in under 10% of rebuilds                n= 36 lowest   0.0 median  18.2 highest  97.4 under 60 MB  25
+0x9c2a in 10% or more                          n= 44 lowest   0.0 median  23.2 highest  95.4 under 60 MB  33
+no 0x9c2a, 3 relays                            n= 85 lowest   0.0 median  96.5 highest 107.0 under 60 MB   2
+no 0x9c2a, more than 3 relays                  n=125 lowest   0.0 median  89.0 highest 105.2 under 60 MB  20
+no 0x9c2a, 10 or more set changes              n= 72 lowest   0.0 median  90.7 highest 105.2 under 60 MB  11
+stock without 0x9c2a                           n= 36 lowest   0.0 median  93.2 highest 106.2 under 60 MB   3
+stock with 0x9c2a                              n= 74 lowest   0.0 median  18.7 highest  97.4 under 60 MB  57
+rank without 0x9c2a                            n= 69 lowest   0.0 median  91.4 highest 105.2 under 60 MB  11
+rank with 0x9c2a                               n=  3 lowest  73.8 median  82.9 highest  91.2 under 60 MB   0
+sticky without 0x9c2a                          n=105 lowest   0.4 median  95.8 highest 107.0 under 60 MB   8
+sticky with 0x9c2a                             n=  3 lowest  59.8 median  82.6 highest  85.8 under 60 MB   1
+
+candidate lists of the cut: 24239
+0x0db3         a candidate in  96% of the lists, at full value in  72% of those
+0x2598         a candidate in  95% of the lists, at full value in  76% of those
+0x00ad         a candidate in  92% of the lists, at full value in  45% of those
+0x88ea         a candidate in  90% of the lists, at full value in  72% of those
+0x2999         a candidate in  87% of the lists, at full value in  61% of those
+0x9c2a         a candidate in  59% of the lists, at full value in   2% of those
+0x1c6e         a candidate in  57% of the lists, at full value in  72% of those
+0xd787         a candidate in  50% of the lists, at full value in  68% of those
+0xa641         a candidate in  43% of the lists, at full value in  35% of those
+0x991a         a candidate in  37% of the lists, at full value in  36% of those
+0xbdb6         a candidate in   7% of the lists, at full value in  73% of those
+0xe7c9         a candidate in   4% of the lists, at full value in  39% of those
+0xc8ec         a candidate in   1% of the lists, at full value in 100% of those

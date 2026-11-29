@@ -1,0 +1,176 @@
+diff --git a/transport/hopr/src/path/selector.rs b/transport/hopr/src/path/selector.rs
+index e71527a..eeb09f4 100644
+--- a/transport/hopr/src/path/selector.rs
++++ b/transport/hopr/src/path/selector.rs
+@@ -217,6 +217,99 @@ pub fn prune_for_consistency(candidates: Vec<PathWithMetrics>, floor: usize, hop
+     result
+ }
+ 
++/// How the candidates are cut to the floor. Test switch for hoprnet#8778, read once from
++/// [`CUT_VARIANT_FILE`] when the selector is built; anything else than the names below is `Stock`.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum CutVariant {
++    /// `prune_for_consistency`: lowest measured latency first, unmeasured ones fill in input order.
++    Stock,
++    /// `prune_by_value` without memory: highest path value first.
++    Rank,
++    /// `prune_by_value` with memory: the relayers kept last time stay while they are plausible.
++    Sticky,
++}
++
++const CUT_VARIANT_FILE: &str = "/etc/gnosisvpn/planner-variant";
++
++impl CutVariant {
++    fn from_file() -> Self {
++        match std::fs::read_to_string(CUT_VARIANT_FILE).as_deref().map(str::trim) {
++            Ok("rank") => Self::Rank,
++            Ok("sticky") => Self::Sticky,
++            _ => Self::Stock,
++        }
++    }
++}
++
++/// A candidate whose value is below this fraction of the best one's is implausible: a relayer on
++/// probation (health `1e-6`) or an edge that probes measured dead (`1e-9`). The planner draws by the
++/// square root of the value, where its own bound is a tenth.
++const PLAUSIBLE_VALUE_FRACTION: f64 = 0.01;
++
++/// Cuts `candidates` to `floor` by path value instead of latency.
++///
++/// Order of preference: plausible candidates whose first relayer is in `previous` (the ones kept by
++/// the last cut for the same route), then the other plausible ones by value, then the implausible
++/// ones, which only fill what is left. Distinct first relayers come first within that order. Equal
++/// values keep their input order, which the traversal shuffles.
++pub(crate) fn prune_by_value(
++    candidates: Vec<PathWithMetrics>,
++    floor: usize,
++    previous: &[OffchainPublicKey],
++) -> Vec<PathWithMetrics> {
++    if floor == 0 || candidates.len() <= floor {
++        return candidates;
++    }
++    let best = candidates.iter().map(|p| p.cost).fold(0.0, f64::max);
++    let group = |p: &PathWithMetrics| -> usize {
++        let plausible = p.cost >= best * PLAUSIBLE_VALUE_FRACTION;
++        let held = p.path.first().is_some_and(|first| previous.contains(first));
++        match (plausible, held) {
++            (true, true) => 0,
++            (true, false) => 1,
++            (false, _) => 2,
++        }
++    };
++    let mut order: Vec<usize> = (0..candidates.len()).collect();
++    order.sort_by(|&a, &b| {
++        group(&candidates[a]).cmp(&group(&candidates[b])).then(
++            candidates[b]
++                .cost
++                .partial_cmp(&candidates[a].cost)
++                .unwrap_or(Ordering::Equal),
++        )
++    });
++    let mut taken = vec![false; candidates.len()];
++    let mut seen: Vec<OffchainPublicKey> = Vec::with_capacity(floor);
++    let mut count = 0;
++    for &i in &order {
++        if count == floor {
++            break;
++        }
++        if let Some(first) = candidates[i].path.first()
++            && !seen.contains(first)
++        {
++            seen.push(*first);
++            taken[i] = true;
++            count += 1;
++        }
++    }
++    for &i in &order {
++        if count == floor {
++            break;
++        }
++        if !taken[i] {
++            taken[i] = true;
++            count += 1;
++        }
++    }
++    candidates
++        .into_iter()
++        .zip(taken)
++        .filter_map(|(p, keep)| keep.then_some(p))
++        .collect()
++}
++
+ /// A relayer may sit past the first position in at most `n.div_ceil(MIDDLE_HOP_SHARE)` of the `n`
+ /// candidates `take_relayer_diverse` keeps, while the pool allows it, counted over every position past
+ /// the first together: a relayer in the second position of some paths and the third of others costs
+@@ -613,6 +706,9 @@ pub struct HoprGraphPathSelector<G> {
+     min_ack_rate: f64,
+     anonymity_floor: usize,
+     observer: Option<TransportObserver>,
++    cut_variant: CutVariant,
++    /// First relayers kept by the last cut, per `(src, dest, hops)`; used by [`CutVariant::Sticky`].
++    kept: Arc<std::sync::Mutex<std::collections::HashMap<(OffchainPublicKey, OffchainPublicKey, usize), Vec<OffchainPublicKey>>>>,
+ }
+ 
+ impl<G> HoprGraphPathSelector<G>
+@@ -649,6 +745,12 @@ where
+             min_ack_rate,
+             anonymity_floor,
+             observer: None,
++            cut_variant: {
++                let variant = CutVariant::from_file();
++                tracing::info!(?variant, floor = anonymity_floor, "path selector cut variant");
++                variant
++            },
++            kept: Default::default(),
+         }
+     }
+ 
+@@ -859,7 +961,47 @@ where
+             );
+         }
+ 
+-        let pruned = prune_for_consistency(paths, self.anonymity_floor, hops);
++        if tracing::enabled!(tracing::Level::DEBUG) && hops > 0 {
++            let all = paths
++                .iter()
++                .map(|p| {
++                    (
++                        p.path.first().map(|first| first.to_string()).unwrap_or_default(),
++                        p.cost,
++                        p.total_latency_ms,
++                        p.fundable_tickets_floor.is_some(),
++                    )
++                })
++                .collect::<Vec<_>>();
++            tracing::debug!(direction, %src, %dest, hops, count = all.len(), candidates = ?all, "candidates before the cut");
++        }
++        let pruned = match self.cut_variant {
++            CutVariant::Stock => prune_for_consistency(paths, self.anonymity_floor, hops),
++            CutVariant::Rank => prune_by_value(paths, self.anonymity_floor, &[]),
++            CutVariant::Sticky => {
++                let key = (src, dest, hops);
++                let previous = self
++                    .kept
++                    .lock()
++                    .ok()
++                    .and_then(|kept| kept.get(&key).cloned())
++                    .unwrap_or_default();
++                let pruned = prune_by_value(paths, self.anonymity_floor, &previous);
++                let now: Vec<OffchainPublicKey> = pruned.iter().filter_map(|p| p.path.first().copied()).collect();
++                if !now.is_empty() && (now.len() != previous.len() || now.iter().any(|relayer| !previous.contains(relayer))) {
++                    tracing::info!(
++                        direction, %src, %dest, hops,
++                        kept = ?now.iter().map(|k| k.to_string()).collect::<Vec<_>>(),
++                        before = ?previous.iter().map(|k| k.to_string()).collect::<Vec<_>>(),
++                        "sticky cut changed its members"
++                    );
++                    if let Ok(mut kept) = self.kept.lock() {
++                        kept.insert(key, now);
++                    }
++                }
++                pruned
++            }
++        };
+         if let Some(observer) = &self.observer {
+             let (direction, destination) = if src == self.me {
+                 (PathDirection::Forward, dest)

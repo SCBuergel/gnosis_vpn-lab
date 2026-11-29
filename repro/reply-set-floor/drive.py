@@ -8,6 +8,8 @@ Run with the bench's interpreter from the bench checkout:
   setup TARGET                  set log levels, restart, connect all, start recorders
   floor VALUE CLIENTS           set min_paths_anonymity_floor on the listed clients, restart, reconnect
   planner SETTINGS CLIENTS      set [connection.path_planner] keys, e.g. min_paths_anonymity_floor=0,return_path_weight_temper=1.0
+  install DIR CLIENTS           replace gnosis_vpn-root, -worker and -ctl by the builds in DIR, restart
+  variant NAME CLIENTS          write NAME (stock, rank, sticky, ...) to /etc/gnosisvpn/planner-variant, restart, reconnect
   rec                           (re)start the recorders on all clients
   passes LABEL N CLIENTS [--deadline S] [--reconnect CLIENTS] [--gap S] [--solo]
   connect TARGET CLIENTS        (re)connect the listed clients to another exit
@@ -40,7 +42,7 @@ REC_DIR = "/root/por-rec"
 # Every client: the planner's rebuilds, and from the selector every candidate before pruning.
 DEBUG_CLIENTS: set[str] = set()
 LOG_FULL = "debug"
-LOG_LIGHT = "info,hopr_transport::path::planner=debug,hopr_transport::path::selector=trace"
+LOG_LIGHT = "info,hopr_transport::path::planner=debug,hopr_transport::path::selector=debug"
 
 SET_FLOOR = r"""
 python3 - "$1" <<'PY'
@@ -121,7 +123,11 @@ def reconnect(ctx: Ctx, name: str, address: str | None = None) -> str:
     wait_running(vpn)
     disconnect(host, ctx.profile)
     checks = [str(ctx.origin.ip), ctx.ping_target]
-    for attempt in (1, 2):
+    # The exit refuses registrations for some minutes after a client was restarted
+    # (http_404_register), so keep trying for about 6 minutes.
+    for attempt in range(1, 15):
+        if attempt > 2:
+            time.sleep(20)
         outcome = connect_to(host, str(ctx.machines[name].ip), ctx.profile, address, route_checks=checks)
         took = "-" if outcome.connect_time_s is None else f"{outcome.connect_time_s:.0f} s"
         log(f"{name}: connect attempt {attempt}: {outcome.status} in {took} {outcome.detail[:120]}")
@@ -222,6 +228,59 @@ def cmd_planner(ctx: Ctx, args: argparse.Namespace) -> None:
         log(f"{name}: {status}")
     with (ctx.out / "floors.jsonl").open("a") as handle:
         handle.write(json.dumps({"at": time.time(), "clients": names, "planner": args.settings}) + "\n")
+
+
+INSTALL = r"""
+systemctl stop gnosisvpn
+for name in root worker ctl; do
+  [ -f /usr/bin/gnosis_vpn-$name.packaged ] || cp -p /usr/bin/gnosis_vpn-$name /usr/bin/gnosis_vpn-$name.packaged
+  install -m 755 /root/built/gnosis_vpn-$name /usr/bin/gnosis_vpn-$name
+done
+systemctl start gnosisvpn
+sleep 3
+sha256sum /usr/bin/gnosis_vpn-worker | cut -c1-16
+"""
+
+SET_VARIANT = r"""
+printf '%s\n' "$1" > /etc/gnosisvpn/planner-variant
+chmod 644 /etc/gnosisvpn/planner-variant
+systemctl restart gnosisvpn
+sleep 3
+cat /etc/gnosisvpn/planner-variant
+"""
+
+
+def cmd_install(ctx: Ctx, args: argparse.Namespace) -> None:
+    folder = Path(args.dir)
+    binaries = {
+        name: (folder / name).read_bytes() for name in ("gnosis_vpn-root", "gnosis_vpn-worker", "gnosis_vpn-ctl")
+    }
+
+    def put(name: str) -> str:
+        host = ctx.hosts[name]
+        run_script(host, "mkdir -p /root/built", [], timeout_s=30)
+        for binary, data in binaries.items():
+            write_file(host, f"/root/built/{binary}", data, mode="755", timeout_s=300)
+        result = run_script(host, INSTALL, [], timeout_s=120)
+        return result.stdout.strip() or result.stderr.strip()[:200]
+
+    for name, text in each(put, ctx.names(args.clients)).items():
+        log(f"{name}: worker sha256 {text}")
+
+
+def cmd_variant(ctx: Ctx, args: argparse.Namespace) -> None:
+    names = ctx.names(args.clients)
+
+    def apply(name: str) -> str:
+        result = run_script(ctx.hosts[name], SET_VARIANT, [args.name], timeout_s=60)
+        return result.stdout.strip() or result.stderr.strip()[:200]
+
+    for name, text in each(apply, names).items():
+        log(f"{name}: variant {text}")
+    for name, status in each(lambda n: reconnect(ctx, n), names).items():
+        log(f"{name}: {status}")
+    with (ctx.out / "floors.jsonl").open("a") as handle:
+        handle.write(json.dumps({"at": time.time(), "clients": names, "variant": args.name}) + "\n")
 
 
 def cmd_floor(ctx: Ctx, args: argparse.Namespace) -> None:
@@ -410,6 +469,14 @@ def main() -> None:
     p.add_argument("settings")
     p.add_argument("clients")
     p.set_defaults(func=cmd_planner)
+    p = sub.add_parser("install")
+    p.add_argument("dir")
+    p.add_argument("clients")
+    p.set_defaults(func=cmd_install)
+    p = sub.add_parser("variant")
+    p.add_argument("name")
+    p.add_argument("clients")
+    p.set_defaults(func=cmd_variant)
     p = sub.add_parser("rec")
     p.set_defaults(func=cmd_rec)
     p = sub.add_parser("collect")
