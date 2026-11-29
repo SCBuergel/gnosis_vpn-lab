@@ -39,16 +39,25 @@ sticky without 0x9c2a                          n=105 lowest   0.4 median  95.8 h
 sticky with 0x9c2a                             n=  3 lowest  59.8 median  82.6 highest  85.8 under 60 MB   1
 
 candidate lists of the cut: 24239
-0x0db3         a candidate in  96% of the lists, at full value in  72% of those
-0x2598         a candidate in  95% of the lists, at full value in  76% of those
-0x00ad         a candidate in  92% of the lists, at full value in  45% of those
-0x88ea         a candidate in  90% of the lists, at full value in  72% of those
-0x2999         a candidate in  87% of the lists, at full value in  61% of those
-0x9c2a         a candidate in  59% of the lists, at full value in   2% of those
-0x1c6e         a candidate in  57% of the lists, at full value in  72% of those
-0xd787         a candidate in  50% of the lists, at full value in  68% of those
-0xa641         a candidate in  43% of the lists, at full value in  35% of those
-0x991a         a candidate in  37% of the lists, at full value in  36% of those
-0xbdb6         a candidate in   7% of the lists, at full value in  73% of those
-0xe7c9         a candidate in   4% of the lists, at full value in  39% of those
-0xc8ec         a candidate in   1% of the lists, at full value in 100% of those
+0x0db3         a candidate in  96% of the lists, at a value of 0.25 or more in  91% of those
+0x2598         a candidate in  95% of the lists, at a value of 0.25 or more in  96% of those
+0x00ad         a candidate in  92% of the lists, at a value of 0.25 or more in  62% of those
+0x88ea         a candidate in  90% of the lists, at a value of 0.25 or more in  92% of those
+0x2999         a candidate in  87% of the lists, at a value of 0.25 or more in  81% of those
+0x9c2a         a candidate in  59% of the lists, at a value of 0.25 or more in   3% of those
+0x1c6e         a candidate in  57% of the lists, at a value of 0.25 or more in  92% of those
+0xd787         a candidate in  50% of the lists, at a value of 0.25 or more in  91% of those
+0xa641         a candidate in  43% of the lists, at a value of 0.25 or more in  55% of those
+0x991a         a candidate in  37% of the lists, at a value of 0.25 or more in  59% of those
+0xbdb6         a candidate in   7% of the lists, at a value of 0.25 or more in  99% of those
+0xe7c9         a candidate in   4% of the lists, at a value of 0.25 or more in  50% of those
+0xc8ec         a candidate in   1% of the lists, at a value of 0.25 or more in 100% of those
+candidates with a latency per list: none 72%, one or two 5%, three or more 23%
+
+passes with 5 or 6 connected clients, all but one at most under 80 MB: 9 of 52: [('S2', 8), ('T1', 5), ('T2', 5), ('T2', 6), ('T3', 6), ('U1', 2), ('U1', 4), ('U3', 2), ('U3', 6)]
+stock in those passes                          n= 19 lowest   0.0 median  20.1 highest  80.7 under 60 MB  14
+stock in the other passes                      n= 91 lowest   0.0 median  59.6 highest 106.2 under 60 MB  46
+rank in those passes                           n= 16 lowest   1.5 median  58.7 highest 103.1 under 60 MB   9
+rank in the other passes                       n= 56 lowest   0.0 median  93.3 highest 105.2 under 60 MB   2
+sticky in those passes                         n= 18 lowest   0.4 median  61.0 highest  91.7 under 60 MB   9
+sticky in the other passes                     n= 90 lowest  78.2 median  96.7 highest 107.0 under 60 MB   0

@@ -39,7 +39,8 @@ from gvpn_bench.runs import load_user_config, open_run
 
 HERE = Path(__file__).parent
 REC_DIR = "/root/por-rec"
-# Every client: the planner's rebuilds, and from the selector every candidate before pruning.
+# Every client: the planner's rebuilds, and from the selector of the patched build every candidate
+# before the cut (see ../reply-set-fix/cut-variants.diff).
 DEBUG_CLIENTS: set[str] = set()
 LOG_FULL = "debug"
 LOG_LIGHT = "info,hopr_transport::path::planner=debug,hopr_transport::path::selector=debug"

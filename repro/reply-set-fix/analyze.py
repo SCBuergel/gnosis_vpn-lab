@@ -28,7 +28,8 @@ import sys
 
 # Packet key of GVPN-POR-1, the source of every reply path, as the log prints it.
 EXIT = "0x0d77f70b"
-FULL_VALUE = 0.25
+# The value of a candidate with nothing held against it; measured ones can be higher.
+BASE_VALUE = 0.25
 
 args = sys.argv[1:]
 relay = "0x9c2a"
@@ -61,9 +62,11 @@ for path in sorted(glob.glob(os.path.join(log_dir, "client*", "worker.log*"))):
         for line in handle:
             if "candidates before the cut" in line:
                 if 'direction="return"' in line and f"src={EXIT}" in line and "hops=1" in line:
-                    found = re.findall(r'\("(0x[0-9a-f]{64})", ([0-9.e-]+),', line)
-                    cut = (line[:19], {key for key, _ in found})
-                    candidates[client].append((stamp(line), [(key, float(value)) for key, value in found]))
+                    found = re.findall(r'\("(0x[0-9a-f]{64})", ([0-9.e-]+), (None|Some)', line)
+                    cut = (line[:19], {key for key, _, _ in found})
+                    candidates[client].append(
+                        (stamp(line), [(key, float(value), latency == "Some") for key, value, latency in found])
+                    )
             elif "rebuilt weighted path collection" in line and f"source={EXIT}" in line and "hops=1" in line:
                 chosen = set(re.findall(r"validated path \[(0x[0-9a-f]{40}),", line))
                 sets[client].append((stamp(line), frozenset(address[:6] for address in chosen)))
@@ -178,24 +181,47 @@ for kind in ("stock", "rank", "sticky"):
     show(f"{kind} without {relay}", [row for row in measured if row[3] == kind and row[7] == 0])
     show(f"{kind} with {relay}", [row for row in measured if row[3] == kind and row[7] > 0])
 
-# How the planner values each return candidate (value 0.25 is the full value).
+# How the planner values each return candidate, and how many of a list have a latency.
 since = min((switch["at"] for switch in switches if "variant" in switch), default=0)
 seen = collections.Counter()
 full = collections.Counter()
 lists = 0
+with_latency = collections.Counter()
 for client, entries in candidates.items():
     for when, found in entries:
         if when < since:
             continue
         lists += 1
-        for key, value in found:
+        with_latency[min(3, sum(latency for _, _, latency in found))] += 1
+        for key, value, _ in found:
             name = address_of.get(key, key[:6] + "(key)")
             seen[name] += 1
-            full[name] += abs(value - FULL_VALUE) < 1e-9
+            full[name] += value >= BASE_VALUE - 1e-9
 print(f"\ncandidate lists of the cut: {lists}", file=sys.stderr)
 for name, count in seen.most_common():
     print(
-        f"{name:14s} a candidate in {100 * count / lists:3.0f}% of the lists, at full value in "
+        f"{name:14s} a candidate in {100 * count / lists:3.0f}% of the lists, at a value of 0.25 or more in "
         f"{100 * full[name] / count:3.0f}% of those",
         file=sys.stderr,
     )
+print(
+    f"candidates with a latency per list: none {100 * with_latency[0] / lists:.0f}%, one or two "
+    f"{100 * (with_latency[1] + with_latency[2]) / lists:.0f}%, three or more {100 * with_latency[3] / lists:.0f}%",
+    file=sys.stderr,
+)
+# Passes with five or six connected clients in which all but one at most got under 80 MB.
+passes = collections.defaultdict(list)
+for row in tested:
+    passes[(row[0], row[1])].append(row)
+shared = sorted(
+    key
+    for key, members in passes.items()
+    if len(members) >= 5 and sum(row[4] < 80 for row in members) >= len(members) - 1
+)
+print(
+    f"\npasses with 5 or 6 connected clients, all but one at most under 80 MB: {len(shared)} of {len(passes)}: {shared}",
+    file=sys.stderr,
+)
+for kind in ("stock", "rank", "sticky"):
+    show(f"{kind} in those passes", [row for row in tested if row[3] == kind and (row[0], row[1]) in shared])
+    show(f"{kind} in the other passes", [row for row in tested if row[3] == kind and (row[0], row[1]) not in shared])

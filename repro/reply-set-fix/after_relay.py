@@ -7,7 +7,9 @@ SETS_FILE     the reply-set rebuilds written by analyze.py --sets
 RELAY_PREFIX  default 0x9c2a
 
 Every second of a download is put into one class: the relay is in the set of the latest rebuild,
-or it left the set so many seconds ago (looking back at most 120 s).
+or it left the set so many seconds ago (looking back at most 120 s, also across a restart of the
+worker). Downloads made while the client was not connected (curl 28 in under 30 s) are left out.
+The ping median is over the answered pings.
 """
 
 import bisect
@@ -53,6 +55,8 @@ for path in glob.glob(os.path.join(run_dir, "[A-Z]*", "pass*-client*.json")):
         download = json.load(handle)
     if variant(client, download["start"]) != "stock":
         continue
+    if download["curl_exit"] == 28 and download["end"] - download["start"] < 30:
+        continue  # the client was not connected
     rtt = {round(ping["sent_at"]): ping.get("rtt_ms") for ping in download["pings"]}
     samples = download["samples"]
     for before, after in zip(samples, samples[1:], strict=False):

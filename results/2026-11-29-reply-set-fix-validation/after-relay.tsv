@@ -1,7 +1,7 @@
 relay 0x9c2a	seconds	mean_mbps	median_mbps	share_of_seconds_without_data	ping_median_ms
-in the set now	588	4.21	3.08	0.26	173
-left 0 to 10 s ago	1316	2.96	0.07	0.47	521
-left 10 to 30 s ago	1614	1.99	0.00	0.61	648
-left 30 to 60 s ago	2242	2.63	0.00	0.55	402
-left 60 to 120 s ago	821	5.00	5.61	0.35	153
-not in the set for 120 s	3052	7.49	9.51	0.08	140
+in the set now	587	4.21	3.11	0.26	173
+left 0 to 10 s ago	1306	2.99	0.10	0.47	521
+left 10 to 30 s ago	1592	2.02	0.00	0.60	648
+left 30 to 60 s ago	2215	2.67	0.00	0.55	402
+left 60 to 120 s ago	776	5.29	6.62	0.31	153
+not in the set for 120 s	2947	7.76	9.53	0.05	140
